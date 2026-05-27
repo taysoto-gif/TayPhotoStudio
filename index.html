@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tay Photo Studio — Toronto Photographer</title>
+  <meta name="description" content="Tay Photo Studio — Toronto photographer specialising in portraits, family, maternity, newborn, engagements, and weddings. A snapshot of our lives." />
+  <link rel="icon" href="images/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="stylesheets/redesign.css" />
+  <script src="scripts/site.js" defer></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════════ -->
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Tay Photo Studio</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="prices.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       MOBILE OVERLAY MENU
+  ══════════════════════════════════════════════ -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="index.html" class="active">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="prices.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <nav class="mobile-menu__social" data-social-links aria-label="Social links">
+      <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero__bg" id="heroBg" data-slot="homeHero" style="background-image: url('images/portfolio/960x960_thegirl.jpg');"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Toronto &middot; Canada &middot; Est. 2015</p>
+        <h1 class="hero__title">
+          Capturing<br />
+          Life's <em>Defining</em><br />
+          Moments
+        </h1>
+        <p class="hero__subtitle">A snapshot of our lives &mdash; portraits, families, maternity, and the love stories that bind us all.</p>
+        <a href="contact.html" class="btn btn-gold">Book a Session</a>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       PORTFOLIO
+  ══════════════════════════════════════════════ -->
+  <section class="portfolio section" id="portfolio" aria-label="Portfolio">
+    <div class="container">
+      <div class="portfolio__header fade-in">
+        <span class="section-label">Featured Work</span>
+        <h2 style="font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em;">Selected <em>Work</em></h2>
+      </div>
+
+      <div class="portfolio__grid" id="portfolioGrid" role="list"></div><!-- /.portfolio__grid -->
+
+      <div class="portfolio__view-all fade-in">
+        <a href="portfolio.html" class="btn btn-outline">View Full Portfolio</a>
+      </div>
+    </div><!-- /.container -->
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       ABOUT TEASER
+  ══════════════════════════════════════════════ -->
+  <section class="about-split" aria-label="About teaser">
+    <div class="about-split__image">
+      <img src="images/2000x1250about.jpg" alt="Behind the lens — Tay Photo Studio" />
+    </div>
+    <div class="about-split__content">
+      <span class="section-label fade-in">The Story</span>
+      <h2 class="fade-in fade-in-delay-1" style="font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 900; line-height: 1.05; margin-bottom: 1.8rem; color: #fff;">
+        Behind<br />the <em>Lens</em>
+      </h2>
+      <p class="fade-in fade-in-delay-2">I picked up a camera the night my daughter was born &mdash; terrified of forgetting a single detail. I never put it down. For eight years I have chased light across Toronto, capturing the moments that make ordinary life extraordinary.</p>
+      <div class="stats-row fade-in fade-in-delay-3">
+        <div class="stat-item">
+          <span class="stat-item__number">50+</span>
+          <span class="stat-item__label">Clients</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-item__number">200+</span>
+          <span class="stat-item__label">Projects</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-item__number">8+</span>
+          <span class="stat-item__label">Years</span>
+        </div>
+      </div>
+      <a href="about.html" class="btn-ghost fade-in fade-in-delay-4">Read My Story &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SERVICES
+  ══════════════════════════════════════════════ -->
+  <section class="services section" aria-label="Services">
+    <div class="container">
+      <div class="services__header fade-in">
+        <span class="section-label">What I Offer</span>
+        <h2 style="font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em;">Sessions &amp; <em>Specialities</em></h2>
+      </div>
+      <div class="services__grid">
+
+        <div class="service-card fade-in">
+          <div class="service-card__number" aria-hidden="true">01</div>
+          <h3 class="service-card__title">Portraits</h3>
+          <p class="service-card__desc">Individual and group portrait sessions held on location, at home, or any special place you love. I shoot outdoors any time of year &mdash; rain or shine.</p>
+          <a href="prices.html" class="service-card__link">Learn More &rarr;</a>
+        </div>
+
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-card__number" aria-hidden="true">02</div>
+          <h3 class="service-card__title">Family &amp; Maternity</h3>
+          <p class="service-card__desc">Maternity, newborn, and family sessions crafted into custom packages. Every stage of life deserves to be beautifully preserved for years to come.</p>
+          <a href="prices.html" class="service-card__link">Learn More &rarr;</a>
+        </div>
+
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-card__number" aria-hidden="true">03</div>
+          <h3 class="service-card__title">Wedding &amp; Couples</h3>
+          <p class="service-card__desc">From intimate engagement sessions to full wedding day coverage. Every glance, every laugh, every tear &mdash; documented with care and artistry.</p>
+          <a href="prices.html" class="service-card__link">Learn More &rarr;</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       CTA
+  ══════════════════════════════════════════════ -->
+  <section class="cta-section" aria-label="Book a session">
+    <div class="cta-section__bg" data-slot="homeCta" style="background-image: url('images/2000x1250contact.jpg');" aria-hidden="true"></div>
+    <div class="cta-section__overlay" aria-hidden="true"></div>
+    <div class="cta-section__content">
+      <h2 class="cta-section__title fade-in">Let's Create Something <em>Beautiful</em> Together</h2>
+      <div class="fade-in fade-in-delay-2" style="margin-top: 2.2rem;">
+        <a href="contact.html" class="btn btn-gold">Book a Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="index.html" class="footer__logo">Tay Photo Studio</a>
+        <nav class="footer__social" data-social-links aria-label="Social media links">
+          <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.etsy.com/shop/OwlTreasureGifts" target="_blank" rel="noopener">Etsy</a>
+        </nav>
+        <p class="footer__copy">&copy; <span id="year"></span> Tay Photo Studio. Toronto, Canada.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════
+       LIGHTBOX
+  ══════════════════════════════════════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════════════ -->
+  <script>
+    // ── Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── Nav scroll
+    var nav = document.getElementById('mainNav');
+    function onScroll() {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ── Hero bg ken-burns init
+    var heroBg = document.getElementById('heroBg');
+    if (heroBg) {
+      var heroImg = new Image();
+      heroImg.onload = function () { heroBg.classList.add('loaded'); };
+      heroImg.src = 'images/portfolio/960x960_thegirl.jpg';
+    }
+
+    // ── Mobile menu
+    var hamburger  = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+
+    function openMenu() {
+      hamburger.classList.add('open');
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', function () {
+      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // ── Lightbox
+    var lightbox      = document.getElementById('lightbox');
+    var lightboxImg   = document.getElementById('lightboxImg');
+    var lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      setTimeout(function () { lightboxImg.src = ''; }, 350);
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
+    function bindPortfolioItems(items) {
+      items.forEach(function (item) {
+        item.addEventListener('click', function () {
+          openLightbox(item.getAttribute('data-src'), item.getAttribute('aria-label') || '');
+        });
+        item.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+        });
+      });
+    }
+
+    function observeFadeIns(els) {
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+          });
+        }, { threshold: 0.12 });
+        els.forEach(function (el) { io.observe(el); });
+      } else {
+        els.forEach(function (el) { el.classList.add('visible'); });
+      }
+    }
+
+    // Observe non-portfolio fade-ins immediately
+    observeFadeIns(Array.from(document.querySelectorAll('.fade-in:not(.portfolio__item)')));
+
+    // Load only featured photos from JSON
+    fetch('data/portfolio.json')
+      .then(function (r) { return r.json(); })
+      .then(function (photos) {
+        var featured = photos.filter(function (p) { return p.featured; });
+        var grid = document.getElementById('portfolioGrid');
+        grid.innerHTML = '';
+        featured.forEach(function (photo) {
+          var filename = typeof photo === 'string' ? photo : photo.filename;
+          var alt = photo.alt || '';
+          var div = document.createElement('div');
+          div.className = 'portfolio__item fade-in';
+          div.setAttribute('role', 'listitem');
+          div.setAttribute('tabindex', '0');
+          div.setAttribute('data-src', 'images/portfolio/' + filename);
+          div.setAttribute('aria-label', 'View photo');
+          div.innerHTML =
+            '<img src="images/portfolio/' + filename + '" alt="' + alt + '" loading="lazy" />' +
+            '<div class="portfolio__item-overlay" aria-hidden="true"><div class="portfolio__item-line"></div><span class="portfolio__item-view">View</span></div>';
+          grid.appendChild(div);
+        });
+        var items = Array.from(grid.querySelectorAll('.portfolio__item'));
+        bindPortfolioItems(items);
+        observeFadeIns(items);
+      })
+      .catch(function () {
+        document.getElementById('portfolioGrid').innerHTML = '<p style="color:#888;padding:2rem;">Unable to load portfolio.</p>';
+      });
+  </script>
+
+</body>
+</html>

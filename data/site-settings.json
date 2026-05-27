@@ -1,0 +1,15 @@
+{
+  "logo": {
+    "type": "text",
+    "image": null,
+    "text": "Tay Photo Studio"
+  },
+  "siteImages": {
+    "homeHero": null,
+    "homeCta": null,
+    "aboutHero": null,
+    "aboutStory": null,
+    "pricesHero": null,
+    "contactHero": null
+  }
+}

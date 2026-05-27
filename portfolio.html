@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Tay Photo Studio</title>
+  <meta name="description" content="Browse the full portfolio of Tay Photo Studio — Toronto photographer specialising in portraits, family, maternity, landscape, and more." />
+  <link rel="icon" href="images/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="stylesheets/redesign.css" />
+  <style>
+    .portfolio-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      padding: 2.5rem 0 3rem;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.3rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .filter-btn.active { border-color: var(--gold); color: var(--gold); }
+    .portfolio__item.hidden { display: none; }
+    .portfolio-count {
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--muted-2, #555);
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════════ -->
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Tay Photo Studio</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="prices.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       MOBILE OVERLAY MENU
+  ══════════════════════════════════════════════ -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="prices.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <nav class="mobile-menu__social" data-social-links aria-label="Social links">
+      <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       PAGE HERO
+  ══════════════════════════════════════════════ -->
+  <header class="page-hero page-hero--60vh page-hero--center" aria-label="Portfolio page hero">
+    <div class="page-hero__bg" data-slot="portfolioHero" style="background-image: url('images/portfolio/960x748_citylandscape.jpg');"></div>
+    <div class="page-hero__overlay" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-hero__content" style="text-align: center;">
+        <span class="section-label">Portfolio</span>
+        <h1 class="page-title">
+          Selected <em>Work</em>
+        </h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       PORTFOLIO
+  ══════════════════════════════════════════════ -->
+  <section class="portfolio section" aria-label="Portfolio gallery">
+    <div class="container">
+
+      <div class="portfolio-filter-bar" id="filterBar" role="group" aria-label="Filter by category">
+        <button class="filter-btn active" data-cat="all">All</button>
+      </div>
+
+      <div class="portfolio-count" id="portfolioCount"></div>
+
+      <div class="portfolio__grid" id="portfolioGrid" role="list"></div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       LIGHTBOX
+  ══════════════════════════════════════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CTA
+  ══════════════════════════════════════════════ -->
+  <section class="cta-section" aria-label="Book a session">
+    <div class="cta-section__bg" style="background-image: url('images/2000x1250offers.jpg');" aria-hidden="true"></div>
+    <div class="cta-section__overlay" aria-hidden="true"></div>
+    <div class="cta-section__content">
+      <h2 class="cta-section__title fade-in">Ready to <em>Begin</em>?</h2>
+      <div class="fade-in fade-in-delay-2" style="margin-top: 2.2rem;">
+        <a href="contact.html" class="btn btn-gold">Book a Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="index.html" class="footer__logo">Tay Photo Studio</a>
+        <nav class="footer__social" data-social-links aria-label="Social media links">
+          <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.etsy.com/shop/OwlTreasureGifts" target="_blank" rel="noopener">Etsy</a>
+        </nav>
+        <p class="footer__copy">&copy; <span id="year"></span> Tay Photo Studio. Toronto, Canada.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/site.js" defer></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var nav = document.getElementById('mainNav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var hamburger  = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+    function openMenu()  { hamburger.classList.add('open'); mobileMenu.classList.add('open'); hamburger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+    function closeMenu() { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+    hamburger.addEventListener('click', function () { mobileMenu.classList.contains('open') ? closeMenu() : openMenu(); });
+    mobileMenu.querySelectorAll('a').forEach(function (l) { l.addEventListener('click', closeMenu); });
+
+    // Lightbox
+    var lightbox     = document.getElementById('lightbox');
+    var lightboxImg  = document.getElementById('lightboxImg');
+    var lightboxClose = document.getElementById('lightboxClose');
+    function openLightbox(src, alt) { lightboxImg.src = src; lightboxImg.alt = alt || ''; lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+    function closeLightbox() { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); document.body.style.overflow=''; setTimeout(function(){lightboxImg.src='';},350); }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+
+    function observeFadeIns(els) {
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); } });
+        }, { threshold: 0.10 });
+        els.forEach(function (el) { io.observe(el); });
+      } else { els.forEach(function (el) { el.classList.add('visible'); }); }
+    }
+
+    observeFadeIns(Array.from(document.querySelectorAll('.fade-in:not(.portfolio__item)')));
+
+    var allPhotos = [];
+
+    fetch('data/portfolio.json')
+      .then(function (r) { return r.json(); })
+      .then(function (photos) {
+        allPhotos = photos;
+
+        // Build category list
+        var catSet = new Set();
+        photos.forEach(function (p) { (p.categories || []).forEach(function (c) { catSet.add(c); }); });
+        var sortedCats = Array.from(catSet).sort();
+        var filterBar = document.getElementById('filterBar');
+        sortedCats.forEach(function (cat) {
+          var btn = document.createElement('button');
+          btn.className = 'filter-btn';
+          btn.dataset.cat = cat;
+          btn.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+          filterBar.appendChild(btn);
+        });
+
+        renderGrid(photos);
+
+        // Filter logic
+        filterBar.querySelectorAll('.filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            filterBar.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var cat = btn.dataset.cat;
+            var grid = document.getElementById('portfolioGrid');
+            var visible = 0;
+            grid.querySelectorAll('.portfolio__item').forEach(function (item) {
+              var cats = JSON.parse(item.dataset.cats || '[]');
+              var show = cat === 'all' || cats.indexOf(cat) !== -1;
+              item.classList.toggle('hidden', !show);
+              if (show) visible++;
+            });
+            updateCount(visible, cat);
+          });
+        });
+      })
+      .catch(function () {
+        document.getElementById('portfolioGrid').innerHTML = '<p style="color:#666;padding:2rem;text-align:center;">Unable to load portfolio.</p>';
+      });
+
+    function renderGrid(photos) {
+      var grid = document.getElementById('portfolioGrid');
+      grid.innerHTML = '';
+      photos.forEach(function (photo) {
+        var div = document.createElement('div');
+        div.className = 'portfolio__item fade-in';
+        div.setAttribute('role', 'listitem');
+        div.setAttribute('tabindex', '0');
+        div.setAttribute('data-src', 'images/portfolio/' + photo.filename);
+        div.setAttribute('data-cats', JSON.stringify(photo.categories || []));
+        div.setAttribute('aria-label', 'View photo');
+        div.innerHTML =
+          '<img src="images/portfolio/' + photo.filename + '" alt="' + (photo.alt || '') + '" loading="lazy" />' +
+          '<div class="portfolio__item-overlay" aria-hidden="true"><div class="portfolio__item-line"></div><span class="portfolio__item-view">View</span></div>';
+        div.addEventListener('click', function () { openLightbox(div.getAttribute('data-src'), photo.alt || ''); });
+        div.addEventListener('keydown', function (e) { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); div.click(); } });
+        grid.appendChild(div);
+      });
+      updateCount(photos.length, 'all');
+      observeFadeIns(Array.from(grid.querySelectorAll('.portfolio__item')));
+    }
+
+    function updateCount(n, cat) {
+      var el = document.getElementById('portfolioCount');
+      el.textContent = n + ' photo' + (n === 1 ? '' : 's') + (cat !== 'all' ? ' in ' + cat : '');
+    }
+  </script>
+
+</body>
+</html>

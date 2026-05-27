@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Gallery — Tay Photo Studio</title>
+  <link rel="icon" href="../images/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080808; --surface: #111; --surface2: #161616; --border: #222;
+      --gold: #c89b3c; --gold-dim: #a07828; --text: #e8e2d9; --muted: #777;
+      --serif: 'Playfair Display', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; }
+
+    /* ── Login ── */
+    #login-page {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 2rem;
+      background: radial-gradient(ellipse at 50% 0%, rgba(200,155,60,0.06) 0%, transparent 60%);
+    }
+    .login-brand { text-align: center; margin-bottom: 2.5rem; }
+    .login-brand h1 { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
+    .login-brand p { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-top: 0.4rem; }
+    .login-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 2.8rem 2.5rem; width: 100%; max-width: 400px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .login-card h2 { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; font-style: italic; color: var(--text); margin-bottom: 0.5rem; }
+    .login-card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.6; }
+    .field { margin-bottom: 1.2rem; }
+    .field label { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .field input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: var(--sans); font-size: 0.92rem; padding: 0.8rem 1rem; border-radius: 4px; outline: none; transition: border-color 0.2s; }
+    .field input:focus { border-color: var(--gold); }
+    .btn-access { width: 100%; background: var(--gold); color: #000; border: none; font-family: var(--sans); font-size: 0.83rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.9rem; border-radius: 4px; cursor: pointer; transition: background 0.2s; margin-top: 0.5rem; }
+    .btn-access:hover { background: var(--gold-dim); }
+    .btn-access:disabled { opacity: 0.5; cursor: default; }
+    .login-error { color: #c0392b; font-size: 0.82rem; margin-top: 0.9rem; text-align: center; min-height: 1.2em; }
+    .login-footer { margin-top: 2.5rem; font-size: 0.72rem; color: #333; text-align: center; }
+
+    /* ── Gallery ── */
+    #gallery-page { display: none; flex-direction: column; min-height: 100vh; }
+
+    .gallery-topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(8,8,8,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem; height: 60px; display: flex; align-items: center; gap: 1.5rem;
+    }
+    .gallery-topbar-logo { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .topbar-divider { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+    .gallery-shoot-name { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gallery-meta { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+    .btn-signout { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.38rem 0.9rem; border-radius: 4px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .btn-signout:hover { border-color: #555; color: var(--text); }
+
+    .gallery-hero { padding: 4rem 2rem 3rem; text-align: center; }
+    .gallery-hero h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; font-style: italic; color: var(--text); line-height: 1.15; }
+    .gallery-hero-meta { display: flex; gap: 2rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+    .gallery-hero-meta span { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .gallery-hero-meta span strong { color: var(--gold); font-weight: 600; }
+
+    .gallery-grid-wrap { padding: 0 1rem 4rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+    .gallery-grid { columns: 4; column-gap: 6px; }
+    @media (max-width: 1100px) { .gallery-grid { columns: 3; } }
+    @media (max-width: 700px)  { .gallery-grid { columns: 2; } }
+    @media (max-width: 400px)  { .gallery-grid { columns: 1; } }
+
+    .gallery-item { break-inside: avoid; margin-bottom: 6px; position: relative; cursor: pointer; overflow: hidden; border-radius: 2px; background: var(--surface2); }
+    .gallery-item img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
+    .gallery-item:hover img { transform: scale(1.03); }
+    .gallery-item-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.5);
+      display: flex; align-items: flex-end; justify-content: flex-end;
+      padding: 0.8rem; opacity: 0; transition: opacity 0.25s;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .btn-dl {
+      background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 0.35rem 0.7rem; border-radius: 3px;
+      text-decoration: none; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-dl:hover { background: var(--gold); border-color: var(--gold); color: #000; }
+
+    .gallery-footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-size: 0.75rem; color: #333; }
+
+    /* ── Lightbox ── */
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox__img { max-width: 92vw; max-height: 88vh; object-fit: contain; border-radius: 2px; }
+    .lightbox__close { position: fixed; top: 1.5rem; right: 1.8rem; background: transparent; border: none; color: rgba(255,255,255,0.5); font-size: 2.2rem; cursor: pointer; line-height: 1; transition: color 0.2s; z-index: 9001; }
+    .lightbox__close:hover { color: #fff; }
+    .lightbox__dl { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); background: var(--gold); color: #000; text-decoration: none; font-family: var(--sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.7rem 2rem; border-radius: 4px; z-index: 9001; transition: background 0.2s; }
+    .lightbox__dl:hover { background: var(--gold-dim); }
+    .lightbox__nav { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); font-size: 1.6rem; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; z-index: 9001; transition: all 0.2s; }
+    .lightbox__nav:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .lightbox__prev { left: 1.5rem; }
+    .lightbox__next { right: 1.5rem; }
+    .lightbox__counter { position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%); font-size: 0.75rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); z-index: 9001; }
+  </style>
+</head>
+<body>
+
+<!-- ── Login ── -->
+<div id="login-page">
+  <div class="login-brand">
+    <h1>Tay Photo Studio</h1>
+    <p>Private Client Gallery</p>
+  </div>
+  <div class="login-card">
+    <h2>Your Photos</h2>
+    <p>Enter the credentials provided by your photographer to access your private gallery.</p>
+    <form id="login-form">
+      <div class="field"><label for="username">Username</label><input type="text" id="username" autocomplete="username" required /></div>
+      <div class="field"><label for="password">Password</label><input type="password" id="password" autocomplete="current-password" required /></div>
+      <button type="submit" class="btn-access" id="login-btn">Access My Gallery</button>
+      <div class="login-error" id="login-error"></div>
+    </form>
+  </div>
+  <div class="login-footer">&copy; <span class="yr"></span> Tay Photo Studio &mdash; Toronto, Canada</div>
+</div>
+
+<!-- ── Gallery ── -->
+<div id="gallery-page">
+  <div class="gallery-topbar">
+    <a href="../index.html" class="gallery-topbar-logo">Tay Photo Studio</a>
+    <div class="topbar-divider"></div>
+    <div class="gallery-shoot-name" id="topbar-name"></div>
+    <div class="gallery-meta" id="topbar-meta"></div>
+    <button class="btn-signout" id="signout-btn">Sign Out</button>
+  </div>
+
+  <div class="gallery-hero">
+    <h1 id="gallery-title">Your Photos</h1>
+    <div class="gallery-hero-meta">
+      <span id="gallery-date-display"></span>
+      <span><strong id="photo-count">—</strong> Photos</span>
+    </div>
+  </div>
+
+  <div class="gallery-grid-wrap">
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+
+  <div class="gallery-footer">&copy; <span class="yr"></span> Tay Photo Studio &mdash; All rights reserved. These images are for personal use only.</div>
+</div>
+
+<!-- ── Lightbox ── -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lightbox__close" id="lb-close" aria-label="Close">&times;</button>
+  <button class="lightbox__nav lightbox__prev" id="lb-prev" aria-label="Previous">&#8249;</button>
+  <img class="lightbox__img" id="lb-img" src="" alt="" />
+  <button class="lightbox__nav lightbox__next" id="lb-next" aria-label="Next">&#8250;</button>
+  <a class="lightbox__dl" id="lb-dl" href="#" download>&#8595; Download</a>
+  <div class="lightbox__counter" id="lb-counter"></div>
+</div>
+
+<script>
+  document.querySelectorAll('.yr').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var API = isLocal
+    ? (location.protocol + '//' + location.hostname + ':3002')
+    : '../admin/api.php';
+
+  var token = localStorage.getItem('gallery_token');
+  var currentPhotos = [];
+  var lbIndex = 0;
+
+  // Build API endpoint URL
+  function apiUrl(ep) {
+    if (isLocal) return API + ep;
+    return API + '?r=' + encodeURIComponent(ep);
+  }
+
+  // Fetch wrapper: sends session cookie (PHP) or Bearer token (local)
+  function galFetch(ep, opts) {
+    var options = Object.assign({ credentials: 'include' }, opts || {});
+    if (isLocal && token) {
+      options.headers = Object.assign({ 'Authorization': 'Bearer ' + token }, options.headers || {});
+    }
+    return fetch(apiUrl(ep), options);
+  }
+
+  // Photo URL helpers
+  function photoSrc(filename) {
+    if (isLocal) return API + '/api/gallery/photo/' + encodeURIComponent(filename) + '?token=' + token;
+    return API + '?r=' + encodeURIComponent('/api/gallery/photo/' + filename);
+  }
+  function dlSrc(filename) {
+    if (isLocal) return API + '/api/gallery/photo/' + encodeURIComponent(filename) + '?token=' + token + '&download=1';
+    return API + '?r=' + encodeURIComponent('/api/gallery/photo/' + filename) + '&download=1';
+  }
+
+  // Pre-fill username from ?u= param
+  var urlU = new URLSearchParams(window.location.search).get('u');
+  if (urlU) document.getElementById('username').value = urlU;
+
+  function showGallery(data) {
+    document.getElementById('login-page').style.display = 'none';
+    var gp = document.getElementById('gallery-page');
+    gp.style.display = 'flex';
+    gp.style.flexDirection = 'column';
+    document.getElementById('topbar-name').textContent = data.name || '';
+    document.getElementById('gallery-title').textContent = data.name || 'Your Photos';
+    if (data.date) {
+      var d = new Date(data.date + 'T12:00:00');
+      var formatted = d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('gallery-date-display').innerHTML = '<strong>' + formatted + '</strong>';
+      document.getElementById('topbar-meta').textContent = formatted;
+    }
+    loadPhotos();
+  }
+
+  function loadPhotos() {
+    galFetch('/api/gallery/photos')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        currentPhotos = data.photos || [];
+        document.getElementById('photo-count').textContent = currentPhotos.length;
+        renderGrid();
+      })
+      .catch(function () { signOut(); });
+  }
+
+  function renderGrid() {
+    var grid = document.getElementById('gallery-grid');
+    grid.innerHTML = '';
+    if (!currentPhotos.length) {
+      grid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:4rem;font-size:0.9rem;">No photos in this gallery yet. Check back soon!</p>';
+      return;
+    }
+    currentPhotos.forEach(function (filename, i) {
+      var pUrl = photoSrc(filename);
+      var dUrl = dlSrc(filename);
+      var item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.dataset.index = i;
+      item.innerHTML =
+        '<img src="' + pUrl + '" alt="" loading="lazy" />' +
+        '<div class="gallery-item-overlay">' +
+          '<a class="btn-dl" href="' + dUrl + '" download="' + filename + '" onclick="event.stopPropagation()">&#8595; Save</a>' +
+        '</div>';
+      item.addEventListener('click', function () { openLightbox(i); });
+      grid.appendChild(item);
+    });
+  }
+
+  // ── Lightbox ─────────────────────────────────────
+  function openLightbox(i) {
+    lbIndex = i;
+    updateLightbox();
+    var lb = document.getElementById('lightbox');
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    var lb = document.getElementById('lightbox');
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    setTimeout(function () { document.getElementById('lb-img').src = ''; }, 300);
+  }
+  function updateLightbox() {
+    var filename = currentPhotos[lbIndex];
+    document.getElementById('lb-img').src = photoSrc(filename);
+    document.getElementById('lb-dl').href  = dlSrc(filename);
+    document.getElementById('lb-dl').download = filename;
+    document.getElementById('lb-counter').textContent = (lbIndex + 1) + ' / ' + currentPhotos.length;
+  }
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox').addEventListener('click', function (e) { if (e.target === this) closeLightbox(); });
+  document.getElementById('lb-prev').addEventListener('click', function () { lbIndex = (lbIndex - 1 + currentPhotos.length) % currentPhotos.length; updateLightbox(); });
+  document.getElementById('lb-next').addEventListener('click', function () { lbIndex = (lbIndex + 1) % currentPhotos.length; updateLightbox(); });
+  document.addEventListener('keydown', function (e) {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft')  { lbIndex = (lbIndex - 1 + currentPhotos.length) % currentPhotos.length; updateLightbox(); }
+    if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % currentPhotos.length; updateLightbox(); }
+  });
+
+  // ── Auth ─────────────────────────────────────────
+  function signOut() {
+    galFetch('/api/gallery/logout', { method: 'POST' }).catch(function () {});
+    token = null;
+    localStorage.removeItem('gallery_token');
+    document.getElementById('gallery-page').style.display = 'none';
+    document.getElementById('login-page').style.display = 'flex';
+    document.getElementById('login-error').textContent = '';
+  }
+  document.getElementById('signout-btn').addEventListener('click', signOut);
+
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('login-error');
+    errEl.textContent = '';
+    var btn = document.getElementById('login-btn');
+    btn.textContent = 'Loading…'; btn.disabled = true;
+    galFetch('/api/gallery/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value
+      })
+    })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      btn.textContent = 'Access My Gallery'; btn.disabled = false;
+      if (d.token) {
+        token = d.token;
+        localStorage.setItem('gallery_token', token);
+        showGallery(d);
+      } else {
+        errEl.textContent = 'Incorrect username or password.';
+      }
+    })
+    .catch(function () {
+      btn.textContent = 'Access My Gallery'; btn.disabled = false;
+      errEl.textContent = 'Cannot connect to the gallery server.';
+    });
+  });
+
+  // ── Auto-login ────────────────────────────────────
+  if (token) {
+    galFetch('/api/gallery/photos')
+      .then(function (r) {
+        if (!r.ok) { token = null; localStorage.removeItem('gallery_token'); return null; }
+        return r.json();
+      })
+      .then(function (data) {
+        if (data) showGallery({ name: data.name, date: data.date });
+      })
+      .catch(function () { token = null; localStorage.removeItem('gallery_token'); });
+  }
+</script>
+
+</body>
+</html>

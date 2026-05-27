@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Tay Photo Studio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080808; --surface: #111; --surface2: #161616; --surface3: #1e1e1e;
+      --border: #2a2a2a; --gold: #c89b3c; --gold-dim: #a07828; --gold-faint: rgba(200,155,60,0.07);
+      --text: #e8e2d9; --muted: #777; --red: #c0392b; --green: #27ae60;
+      --font: 'Inter', system-ui, sans-serif; --r: 6px;
+    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; }
+
+    /* ── Login ── */
+    #login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; }
+    .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3rem 2.5rem; width: 100%; max-width: 380px; }
+    .login-card h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+    .login-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 2rem; }
+    .field { margin-bottom: 1.2rem; }
+    .field label { display: block; font-size: 0.73rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .field input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.9rem; padding: 0.75rem 1rem; border-radius: var(--r); outline: none; transition: border-color 0.2s; }
+    .field input:focus { border-color: var(--gold); }
+    .btn-primary { width: 100%; background: var(--gold); color: #000; border: none; font-family: var(--font); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem; border-radius: var(--r); cursor: pointer; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--gold-dim); }
+    .btn-primary:disabled { opacity: 0.5; cursor: default; }
+    .login-error { color: #e74c3c; font-size: 0.8rem; margin-top: 0.8rem; text-align: center; min-height: 1.2em; }
+
+    /* ── Dashboard ── */
+    #dashboard-page { display: none; flex-direction: column; min-height: 100vh; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 56px; display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+    .topbar h1 { font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); flex: 1; }
+    .topbar a { font-size: 0.76rem; color: var(--muted); text-decoration: none; }
+    .topbar a:hover { color: var(--text); }
+    .btn-logout { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.85rem; border-radius: var(--r); cursor: pointer; transition: all 0.2s; }
+    .btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+    /* Tabs */
+    .tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; overflow-x: auto; }
+    .tab-btn { background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-family: var(--font); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.85rem 1.6rem; cursor: pointer; transition: color 0.2s, border-color 0.2s; white-space: nowrap; }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-btn:hover:not(.active) { color: var(--text); }
+    .tab-panel { display: none; flex: 1; overflow-y: auto; }
+    .tab-panel.active { display: block; }
+    .panel-body { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+
+    /* Shared */
+    .stats-bar { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1rem 1.5rem; flex: 1; min-width: 110px; }
+    .stat-val { font-size: 1.9rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.3rem; }
+    .panel-section { margin-bottom: 2.5rem; }
+    .section-title { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+
+    /* Drop zone */
+    .drop-zone { border: 2px dashed var(--border); border-radius: 8px; padding: 1.8rem; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; position: relative; }
+    .drop-zone.drag-over { border-color: var(--gold); background: var(--gold-faint); }
+    .drop-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .drop-zone p { font-size: 0.83rem; color: var(--muted); }
+    .drop-zone span { color: var(--gold); }
+    .upload-progress { margin-top: 0.8rem; display: none; }
+    .progress-track { background: var(--border); border-radius: 99px; height: 4px; overflow: hidden; }
+    .progress-fill { background: var(--gold); height: 100%; width: 0; transition: width 0.3s; }
+    .progress-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 0.35rem; text-align: center; }
+
+    /* Photo grid (portfolio + photoshoot) */
+    .photo-grid { columns: 4; column-gap: 8px; }
+    @media (max-width: 1100px) { .photo-grid { columns: 3; } }
+    @media (max-width: 700px)  { .photo-grid { columns: 2; } }
+    .photo-card { break-inside: avoid; margin-bottom: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+    .photo-card img { width: 100%; height: auto; display: block; }
+    .photo-card-actions { padding: 0.45rem 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .photo-card-row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .photo-name { font-size: 0.65rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+    .btn-featured { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.68rem; padding: 0.25rem 0.55rem; border-radius: var(--r); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .btn-featured.on { border-color: var(--gold); color: var(--gold); background: var(--gold-faint); }
+    .btn-featured:hover { border-color: var(--gold); color: var(--gold); }
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+    .tag-chip { background: var(--surface3); border: 1px solid var(--border); color: var(--muted); font-size: 0.62rem; padding: 0.18rem 0.4rem; border-radius: 2px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 0.2rem; }
+    .tag-chip:hover { border-color: var(--red); color: var(--red); }
+    .add-tag-form { display: flex; gap: 0.3rem; align-items: center; }
+    .add-tag-input { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.65rem; padding: 0.2rem 0.4rem; border-radius: 2px; width: 75px; outline: none; }
+    .add-tag-input:focus { border-color: var(--gold); }
+    .btn-add-tag { background: transparent; border: 1px dashed var(--border); color: var(--muted); font-family: var(--font); font-size: 0.62rem; padding: 0.18rem 0.4rem; border-radius: 2px; cursor: pointer; transition: all 0.15s; }
+    .btn-add-tag:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-delete { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.68rem; padding: 0.25rem 0.5rem; border-radius: var(--r); cursor: pointer; transition: all 0.2s; }
+    .btn-delete:hover { border-color: var(--red); color: var(--red); }
+
+    /* ── CLIENT GALLERIES TAB ── */
+    .new-shoot-form { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+    .new-shoot-form h3 { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-field label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .form-field input { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.88rem; padding: 0.6rem 0.8rem; border-radius: var(--r); outline: none; transition: border-color 0.2s; }
+    .form-field input:focus { border-color: var(--gold); }
+    .form-actions { margin-top: 1rem; display: flex; gap: 0.6rem; }
+    .btn-create { background: var(--gold); color: #000; border: none; font-family: var(--font); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.65rem 1.4rem; border-radius: var(--r); cursor: pointer; transition: background 0.2s; }
+    .btn-create:hover { background: var(--gold-dim); }
+    .btn-cancel { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.78rem; padding: 0.65rem 1.2rem; border-radius: var(--r); cursor: pointer; transition: all 0.2s; }
+    .btn-cancel:hover { border-color: #555; color: var(--text); }
+
+    /* Shoot cards */
+    .shoot-list { display: flex; flex-direction: column; gap: 1rem; }
+    .shoot-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .shoot-card-header { display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1.2rem; cursor: pointer; transition: background 0.15s; flex-wrap: wrap; }
+    .shoot-card-header:hover { background: var(--surface2); }
+    .shoot-card-name { font-size: 0.95rem; font-weight: 600; color: var(--text); flex: 1; min-width: 0; }
+    .shoot-card-date { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+    .shoot-card-count { font-size: 0.72rem; background: var(--surface3); border: 1px solid var(--border); color: var(--muted); padding: 0.2rem 0.6rem; border-radius: 99px; white-space: nowrap; }
+    .shoot-card-user { font-size: 0.72rem; color: var(--gold); font-family: monospace; white-space: nowrap; }
+    .shoot-card-chevron { font-size: 0.8rem; color: var(--muted); transition: transform 0.2s; margin-left: auto; flex-shrink: 0; }
+    .shoot-card.open .shoot-card-chevron { transform: rotate(180deg); }
+    .shoot-card-btns { display: flex; gap: 0.4rem; flex-shrink: 0; }
+    .btn-icon { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.68rem; padding: 0.28rem 0.55rem; border-radius: var(--r); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .btn-icon:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-icon.danger:hover { border-color: var(--red); color: var(--red); }
+    .shoot-card-body { display: none; border-top: 1px solid var(--border); padding: 1.2rem; }
+    .shoot-card.open .shoot-card-body { display: block; }
+
+    .gallery-link-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .gallery-link-url { font-size: 0.75rem; color: var(--muted); font-family: monospace; background: var(--bg); border: 1px solid var(--border); padding: 0.4rem 0.7rem; border-radius: 4px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-copy { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.7rem; padding: 0.35rem 0.7rem; border-radius: var(--r); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .btn-copy:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Inline edit form */
+    .edit-form { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+    .edit-form h4 { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+
+    /* Site images */
+    .site-img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .site-img-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .site-img-preview { width: 100%; height: 150px; object-fit: cover; background: var(--surface2); display: block; }
+    .site-img-placeholder { width: 100%; height: 150px; background: var(--surface2); display: flex; align-items: center; justify-content: center; color: #333; font-size: 2rem; }
+    .site-img-info { padding: 0.75rem 0.9rem; }
+    .site-img-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+    .site-img-current { font-size: 0.68rem; color: #444; margin-bottom: 0.6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-upload-slot { background: transparent; border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.72rem; padding: 0.4rem 0.85rem; border-radius: var(--r); cursor: pointer; transition: all 0.2s; position: relative; display: inline-block; overflow: hidden; }
+    .btn-upload-slot input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .btn-upload-slot:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Pages + Social tabs */
+    .page-editor { display: flex; flex-direction: column; gap: 1rem; }
+    .page-editor .form-field input, .page-editor .form-field textarea { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.88rem; padding: 0.6rem 0.8rem; border-radius: var(--r); outline: none; transition: border-color 0.2s; width: 100%; }
+    .page-editor .form-field input:focus, .page-editor .form-field textarea:focus { border-color: var(--gold); }
+    .page-editor .form-field label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; display: block; }
+    .stat-row { display: grid; grid-template-columns: 110px 1fr; gap: 0.5rem; }
+    .stat-row input { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.88rem; padding: 0.5rem 0.7rem; border-radius: var(--r); outline: none; }
+    .stat-row input:focus { border-color: var(--gold); }
+    .pricing-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr 2fr auto; gap: 0.4rem; align-items: center; }
+    .pricing-row input { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.82rem; padding: 0.45rem 0.6rem; border-radius: var(--r); outline: none; width: 100%; }
+    .pricing-row input:focus { border-color: var(--gold); }
+    @media (max-width: 700px) { .pricing-row { grid-template-columns: 1fr 1fr; } }
+    .social-row { display: grid; grid-template-columns: 1fr 2fr auto; gap: 0.5rem; align-items: center; }
+    .social-row input { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.88rem; padding: 0.5rem 0.7rem; border-radius: var(--r); outline: none; width: 100%; }
+    .social-row input:focus { border-color: var(--gold); }
+    @media (max-width: 600px) { .social-row { grid-template-columns: 1fr; } }
+
+    /* Logo */
+    .logo-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 640px) { .logo-panel { grid-template-columns: 1fr; } }
+    .logo-preview-box { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); padding: 2rem; display: flex; align-items: center; justify-content: center; min-height: 110px; }
+    .logo-preview-text { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .logo-preview-img { max-height: 55px; max-width: 100%; }
+    .logo-settings { display: flex; flex-direction: column; gap: 1.1rem; }
+    .radio-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .radio-opt { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; }
+    .radio-opt input { accent-color: var(--gold); }
+    .radio-opt span { font-size: 0.83rem; }
+    .logo-upload-wrap { position: relative; display: inline-block; }
+    .logo-upload-wrap input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .btn-save { background: var(--gold); color: #000; border: none; font-family: var(--font); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.7rem 1.8rem; border-radius: var(--r); cursor: pointer; transition: background 0.2s; align-self: flex-start; }
+    .btn-save:hover { background: var(--gold-dim); }
+
+    /* Toast */
+    .toast-container { position: fixed; bottom: 2rem; right: 2rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; }
+    .toast { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 0.7rem 1.1rem; font-size: 0.82rem; max-width: 300px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); animation: slideIn 0.2s ease; }
+    .toast.success { border-color: var(--gold); color: var(--gold); }
+    .toast.error { border-color: var(--red); color: #e74c3c; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<!-- ── Login ── -->
+<div id="login-page">
+  <div class="login-card">
+    <h1>Tay Photo Studio</h1>
+    <p>Admin Panel</p>
+    <form id="login-form">
+      <div class="field"><label>Username</label><input type="text" id="username" autocomplete="username" required /></div>
+      <div class="field"><label>Password</label><input type="password" id="password" autocomplete="current-password" required /></div>
+      <button type="submit" class="btn-primary" id="login-btn">Sign In</button>
+      <div class="login-error" id="login-error"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ── Dashboard ── -->
+<div id="dashboard-page">
+  <div class="topbar">
+    <h1>Admin Panel</h1>
+    <a href="../index.html" target="_blank">View Site &rarr;</a>
+    <a href="../gallery/" target="_blank">Client Gallery &rarr;</a>
+    <button class="btn-logout" id="logout-btn">Sign Out</button>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="portfolio">Portfolio</button>
+    <button class="tab-btn" data-tab="galleries">Client Galleries</button>
+    <button class="tab-btn" data-tab="pages">Pages</button>
+    <button class="tab-btn" data-tab="social">Social Links</button>
+    <button class="tab-btn" data-tab="site-images">Site Images</button>
+    <button class="tab-btn" data-tab="logo">Logo</button>
+  </div>
+
+  <!-- ── PORTFOLIO TAB ── -->
+  <div class="tab-panel active" id="tab-portfolio">
+    <div class="panel-body">
+      <div class="stats-bar">
+        <div class="stat"><div class="stat-val" id="stat-total">—</div><div class="stat-lbl">Total</div></div>
+        <div class="stat"><div class="stat-val" id="stat-featured">—</div><div class="stat-lbl">Featured</div></div>
+      </div>
+      <div class="panel-section">
+        <div class="section-title">Upload Photos</div>
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="image/*" multiple />
+          <p>&#128247; Drag &amp; drop or <span>click to browse</span></p>
+          <p style="font-size:0.72rem;margin-top:0.3rem;">JPG, PNG, GIF, WEBP</p>
+        </div>
+        <div class="upload-progress" id="upload-progress">
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-lbl" id="progress-lbl"></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="section-title">All Photos</div>
+        <div class="photo-grid" id="photo-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CLIENT GALLERIES TAB ── -->
+  <div class="tab-panel" id="tab-galleries">
+    <div class="panel-body">
+      <div class="stats-bar">
+        <div class="stat"><div class="stat-val" id="stat-shoots">—</div><div class="stat-lbl">Galleries</div></div>
+        <div class="stat"><div class="stat-val" id="stat-shoot-photos">—</div><div class="stat-lbl">Total Photos</div></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title">Create New Gallery</div>
+        <div class="new-shoot-form">
+          <h3>New Client Gallery</h3>
+          <div class="form-grid">
+            <div class="form-field"><label>Client / Session Name</label><input type="text" id="ns-name" placeholder="e.g. Smith Family — May 2026" /></div>
+            <div class="form-field"><label>Session Date</label><input type="date" id="ns-date" /></div>
+            <div class="form-field"><label>Login Username</label><input type="text" id="ns-user" placeholder="e.g. smithfamily" autocomplete="off" /></div>
+            <div class="form-field"><label>Login Password</label><input type="text" id="ns-pass" placeholder="e.g. Sunflower2026" autocomplete="new-password" /></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-create" id="create-shoot-btn">Create Gallery</button>
+            <button class="btn-cancel" id="clear-shoot-btn">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title">Existing Galleries</div>
+        <div class="shoot-list" id="shoot-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGES TAB ── -->
+  <div class="tab-panel" id="tab-pages">
+    <div class="panel-body">
+
+      <!-- ABOUT -->
+      <div class="panel-section">
+        <div class="section-title">About Us — Page Text</div>
+        <div class="page-editor">
+          <div class="form-field">
+            <label>Story Heading</label>
+            <input type="text" id="about-heading" placeholder="I live for the light." />
+          </div>
+          <div class="form-field">
+            <label>Bio &nbsp;<span style="font-size:0.65rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;">Blank line = new paragraph &middot; *asterisks* = italic</span></label>
+            <textarea id="about-bio" rows="12" style="resize:vertical;"></textarea>
+          </div>
+          <div class="form-field">
+            <label>Philosophy Quote</label>
+            <textarea id="about-quote" rows="2" style="resize:vertical;"></textarea>
+          </div>
+          <div class="form-field">
+            <label>Quote Citation</label>
+            <input type="text" id="about-quote-cite" />
+          </div>
+          <div>
+            <div class="section-title" style="margin-bottom:0.7rem;">Stats <span style="font-size:0.65rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;">Number · Label</span></div>
+            <div id="about-stats-wrap" style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.5rem;"></div>
+          </div>
+          <div><button class="btn-save" id="save-about-btn">Save About Page</button></div>
+        </div>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="panel-section">
+        <div class="section-title">Services — Text &amp; Pricing</div>
+        <div class="page-editor">
+          <div class="form-field">
+            <label>Intro Quote &nbsp;<span style="font-size:0.65rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;">Large italic line at the top of the page</span></label>
+            <textarea id="svc-intro-quote" rows="2" style="resize:vertical;"></textarea>
+          </div>
+          <div class="form-field">
+            <label>Intro Body &nbsp;<span style="font-size:0.65rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;">Blank line = new paragraph</span></label>
+            <textarea id="svc-intro-body" rows="5" style="resize:vertical;"></textarea>
+          </div>
+          <div>
+            <div class="section-title" style="margin-bottom:0.4rem;">Pricing &nbsp;<span style="font-size:0.65rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;">Leave Price empty to hide a row. Visible rows appear as a section on the Services page.</span></div>
+            <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 2fr auto;gap:0.4rem;margin-bottom:0.3rem;padding:0 0 0.3rem;border-bottom:1px solid var(--border);">
+              <span style="font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">Session</span>
+              <span style="font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">Price</span>
+              <span style="font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">Duration</span>
+              <span style="font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">Note</span>
+              <span></span>
+            </div>
+            <div id="pricing-list" style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.6rem;"></div>
+            <button type="button" class="btn-cancel" id="add-pricing-btn" style="margin-bottom:1rem;">+ Add Row</button>
+          </div>
+          <div class="form-field">
+            <label>Custom Packages Note</label>
+            <textarea id="svc-custom-note" rows="3" style="resize:vertical;"></textarea>
+          </div>
+          <div><button class="btn-save" id="save-svc-btn">Save Services Page</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SOCIAL LINKS TAB ── -->
+  <div class="tab-panel" id="tab-social">
+    <div class="panel-body">
+      <div class="panel-section">
+        <div class="section-title">Social Links</div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:1.5rem;">These links appear in the footer, navigation menus, contact page, and About page. Changes take effect after saving — no server restart needed.</p>
+        <div style="display:grid;grid-template-columns:1fr 2fr auto;gap:0.4rem;margin-bottom:0.4rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">
+          <span style="font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">Label</span>
+          <span style="font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">URL</span>
+          <span></span>
+        </div>
+        <div id="social-links-list" style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem;"></div>
+        <div style="display:flex;gap:0.7rem;flex-wrap:wrap;">
+          <button type="button" class="btn-cancel" id="add-social-btn">+ Add Link</button>
+          <button class="btn-save" id="save-social-btn">Save Links</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SITE IMAGES TAB ── -->
+  <div class="tab-panel" id="tab-site-images">
+    <div class="panel-body">
+      <div class="panel-section">
+        <div class="section-title">Page Hero &amp; Section Backgrounds</div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:1.2rem;">Upload a custom image per slot. Leave empty to keep the default.</p>
+        <div class="site-img-grid" id="site-img-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LOGO TAB ── -->
+  <div class="tab-panel" id="tab-logo">
+    <div class="panel-body">
+      <div class="panel-section">
+        <div class="section-title">Logo Configuration</div>
+        <div class="logo-panel">
+          <div>
+            <p style="font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem;">Preview</p>
+            <div class="logo-preview-box" id="logo-preview"><span class="logo-preview-text">Tay Photo Studio</span></div>
+          </div>
+          <div class="logo-settings">
+            <div class="form-field">
+              <label>Type</label>
+              <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="logo-type" value="text" checked /><span>Text</span></label>
+                <label class="radio-opt"><input type="radio" name="logo-type" value="image" /><span>Image</span></label>
+                <label class="radio-opt"><input type="radio" name="logo-type" value="both" /><span>Image + Text</span></label>
+              </div>
+            </div>
+            <div class="form-field"><label>Logo Text</label><input type="text" id="logo-text-input" value="Tay Photo Studio" /></div>
+            <div class="form-field">
+              <label>Logo Image</label>
+              <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <label class="logo-upload-wrap btn-upload-slot"><input type="file" id="logo-file-input" accept="image/*" />Upload Image</label>
+                <span id="logo-img-current" style="font-size:0.72rem;color:var(--muted);">No image set</span>
+              </div>
+            </div>
+            <button class="btn-save" id="save-logo-btn">Save Logo Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script>
+  var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var API = isLocal ? 'http://localhost:3002' : '';
+  var token = sessionStorage.getItem('admin_token');
+  var currentSettings = null;
+
+  // ── Helpers ───────────────────────────────────────
+  function toast(msg, type) {
+    var t = document.createElement('div');
+    t.className = 'toast ' + (type || 'success');
+    t.textContent = msg;
+    document.getElementById('toasts').appendChild(t);
+    setTimeout(function () { t.remove(); }, 3500);
+  }
+  function apiFetch(method, ep, body) {
+    var headers = { 'Content-Type': 'application/json' };
+    if (isLocal) headers['Authorization'] = 'Bearer ' + (token || '');
+    var opts = { method: method, headers: headers, credentials: 'same-origin' };
+    if (body !== undefined) opts.body = JSON.stringify(body);
+    var url = isLocal ? (API + ep) : ('api.php?r=' + encodeURIComponent(ep));
+    return fetch(url, opts).then(function (r) { return r.json(); });
+  }
+  function shootPhotoSrc(shootId, filename) {
+    if (isLocal) return '../images/photoshoots/' + shootId + '/' + encodeURIComponent(filename);
+    return 'api.php?r=' + encodeURIComponent('/api/photoshoots/' + shootId + '/photo/' + filename);
+  }
+  function readB64(file) {
+    return new Promise(function (resolve) { var r = new FileReader(); r.onload = function (e) { resolve(e.target.result); }; r.readAsDataURL(file); });
+  }
+  function copyText(text) { navigator.clipboard ? navigator.clipboard.writeText(text) : (function(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);})(); }
+
+  // ── Tabs ──────────────────────────────────────────
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ── Auth ──────────────────────────────────────────
+  function showDashboard() {
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('dashboard-page').style.display = 'flex';
+    loadPortfolioPhotos();
+    loadShoots();
+    loadPageContent();
+    loadSocialLinks();
+    loadSiteImages();
+    loadLogoSettings();
+  }
+  if (isLocal && token) {
+    showDashboard();
+  } else if (!isLocal) {
+    fetch('api.php?r=/api/check-session', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d.ok) showDashboard(); })
+      .catch(function () {});
+  }
+
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('login-error'); errEl.textContent = '';
+    var btn = document.getElementById('login-btn'); btn.textContent = 'Signing in…'; btn.disabled = true;
+    var loginUrl = isLocal ? (API + '/api/login') : 'api.php?r=/api/login';
+    fetch(loginUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ username: document.getElementById('username').value.trim(), password: document.getElementById('password').value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        btn.textContent = 'Sign In'; btn.disabled = false;
+        if (d.token) {
+          token = d.token;
+          if (isLocal) sessionStorage.setItem('admin_token', token);
+          showDashboard();
+        } else errEl.textContent = 'Invalid credentials.';
+      })
+      .catch(function () { btn.textContent = 'Sign In'; btn.disabled = false; errEl.textContent = 'Cannot reach server.'; });
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', function () {
+    apiFetch('POST', '/api/logout');
+    token = null;
+    sessionStorage.removeItem('admin_token');
+    document.getElementById('dashboard-page').style.display = 'none';
+    document.getElementById('login-page').style.display = 'flex';
+  });
+
+  // ══════════════════════════════════════════════════
+  //  PORTFOLIO TAB
+  // ══════════════════════════════════════════════════
+  function loadPortfolioPhotos() {
+    apiFetch('GET', '/api/photos').then(function (photos) {
+      document.getElementById('stat-total').textContent = photos.length;
+      document.getElementById('stat-featured').textContent = photos.filter(function (p) { return p.featured; }).length;
+      renderPhotoGrid(photos);
+    }).catch(function () { toast('Failed to load photos', 'error'); });
+  }
+
+  function renderPhotoGrid(photos) {
+    var grid = document.getElementById('photo-grid');
+    grid.innerHTML = '';
+    if (!photos.length) { grid.innerHTML = '<p style="color:var(--muted);font-size:0.82rem;padding:1rem;">No photos yet.</p>'; return; }
+    photos.forEach(function (photo) {
+      var card = document.createElement('div'); card.className = 'photo-card';
+      var img = document.createElement('img'); img.src = '../images/portfolio/' + encodeURIComponent(photo.filename); img.loading = 'lazy'; img.alt = '';
+      card.appendChild(img);
+      var actions = document.createElement('div'); actions.className = 'photo-card-actions';
+      var row1 = document.createElement('div'); row1.className = 'photo-card-row';
+      var nameEl = document.createElement('span'); nameEl.className = 'photo-name'; nameEl.title = photo.filename; nameEl.textContent = photo.filename;
+      var featBtn = document.createElement('button'); featBtn.className = 'btn-featured' + (photo.featured ? ' on' : ''); featBtn.textContent = photo.featured ? '★ Featured' : '☆ Feature';
+      featBtn.addEventListener('click', function () { toggleFeatured(photo, featBtn); });
+      var delBtn = document.createElement('button'); delBtn.className = 'btn-delete'; delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', function () { deletePortfolioPhoto(photo.filename); });
+      row1.appendChild(nameEl); row1.appendChild(featBtn); row1.appendChild(delBtn); actions.appendChild(row1);
+      var tagsWrap = document.createElement('div'); tagsWrap.className = 'tags-wrap';
+      renderTags(tagsWrap, photo); actions.appendChild(tagsWrap);
+      card.appendChild(actions); grid.appendChild(card);
+    });
+  }
+
+  function renderTags(wrap, photo) {
+    wrap.innerHTML = '';
+    (photo.categories || []).forEach(function (cat) {
+      var chip = document.createElement('span'); chip.className = 'tag-chip';
+      chip.innerHTML = cat + ' <span>×</span>';
+      chip.addEventListener('click', function () { photo.categories = photo.categories.filter(function(c){return c!==cat;}); apiFetch('PUT','/api/photos/'+encodeURIComponent(photo.filename),{categories:photo.categories}).then(function(){renderTags(wrap,photo);loadPortfolioPhotos();}).catch(function(){toast('Save failed','error');}); });
+      wrap.appendChild(chip);
+    });
+    var addBtn = document.createElement('button'); addBtn.className = 'btn-add-tag'; addBtn.textContent = '+ tag';
+    addBtn.addEventListener('click', function () {
+      addBtn.style.display = 'none';
+      var form = document.createElement('div'); form.className = 'add-tag-form';
+      var inp = document.createElement('input'); inp.className = 'add-tag-input'; inp.type = 'text'; inp.placeholder = 'tag…';
+      var ok = document.createElement('button'); ok.className = 'btn-add-tag'; ok.style.borderStyle = 'solid'; ok.textContent = '✓';
+      function doAdd() { var v=inp.value.trim().toLowerCase(); if(v&&(photo.categories||[]).indexOf(v)===-1){photo.categories=(photo.categories||[]).concat([v]);apiFetch('PUT','/api/photos/'+encodeURIComponent(photo.filename),{categories:photo.categories}).then(function(){renderTags(wrap,photo);}).catch(function(){toast('Save failed','error');}); } else renderTags(wrap,photo); }
+      ok.addEventListener('click', doAdd);
+      inp.addEventListener('keydown', function(e){if(e.key==='Enter'){e.preventDefault();doAdd();}if(e.key==='Escape')renderTags(wrap,photo);});
+      form.appendChild(inp); form.appendChild(ok); wrap.appendChild(form); inp.focus();
+    });
+    wrap.appendChild(addBtn);
+  }
+
+  function toggleFeatured(photo, btn) {
+    photo.featured = !photo.featured;
+    apiFetch('PUT', '/api/photos/' + encodeURIComponent(photo.filename), { featured: photo.featured })
+      .then(function () { btn.classList.toggle('on', photo.featured); btn.textContent = photo.featured ? '★ Featured' : '☆ Feature'; apiFetch('GET','/api/photos').then(function(p){document.getElementById('stat-featured').textContent=p.filter(function(x){return x.featured;}).length;}); })
+      .catch(function () { photo.featured = !photo.featured; toast('Save failed', 'error'); });
+  }
+
+  function deletePortfolioPhoto(filename) {
+    if (!confirm('Delete ' + filename + '?')) return;
+    apiFetch('DELETE', '/api/photos/' + encodeURIComponent(filename)).then(function (d) { if(d.ok){toast('Deleted');loadPortfolioPhotos();} else toast(d.error||'Failed','error'); }).catch(function(){toast('Failed','error');});
+  }
+
+  // Portfolio upload
+  var dropZone = document.getElementById('drop-zone');
+  var fileInput = document.getElementById('file-input');
+  dropZone.addEventListener('dragover', function(e){e.preventDefault();dropZone.classList.add('drag-over');});
+  dropZone.addEventListener('dragleave', function(){dropZone.classList.remove('drag-over');});
+  dropZone.addEventListener('drop', function(e){e.preventDefault();dropZone.classList.remove('drag-over');handlePortfolioUpload(Array.from(e.dataTransfer.files));});
+  fileInput.addEventListener('change', function(){handlePortfolioUpload(Array.from(fileInput.files));fileInput.value='';});
+
+  function handlePortfolioUpload(files) {
+    var imgs = files.filter(function(f){return f.type.startsWith('image/');});
+    if(!imgs.length){toast('No images selected','error');return;}
+    var prog=document.getElementById('upload-progress'),fill=document.getElementById('progress-fill'),lbl=document.getElementById('progress-lbl');
+    prog.style.display='block'; var done=0;
+    function next(i){
+      if(i>=imgs.length){fill.style.width='100%';lbl.textContent='Done!';setTimeout(function(){prog.style.display='none';fill.style.width='0';},1500);loadPortfolioPhotos();return;}
+      lbl.textContent='Uploading '+(i+1)+'/'+imgs.length+': '+imgs[i].name;
+      readB64(imgs[i]).then(function(data){apiFetch('POST','/api/upload',{filename:imgs[i].name,data:data}).then(function(d){done++;fill.style.width=Math.round(done/imgs.length*100)+'%';if(d.filename)toast('Uploaded '+d.filename);else toast(d.error||'Failed','error');next(i+1);}).catch(function(){toast('Failed for '+imgs[i].name,'error');next(i+1);});});
+    }
+    next(0);
+  }
+
+  // ══════════════════════════════════════════════════
+  //  CLIENT GALLERIES TAB
+  // ══════════════════════════════════════════════════
+  function loadShoots() {
+    apiFetch('GET', '/api/photoshoots').then(function (shoots) {
+      document.getElementById('stat-shoots').textContent = shoots.length;
+      document.getElementById('stat-shoot-photos').textContent = shoots.reduce(function(s,x){return s+(x.photoCount||0);},0);
+      renderShootList(shoots);
+    }).catch(function(){toast('Failed to load galleries','error');});
+  }
+
+  function renderShootList(shoots) {
+    var list = document.getElementById('shoot-list');
+    list.innerHTML = '';
+    if (!shoots.length) { list.innerHTML = '<p style="color:var(--muted);font-size:0.82rem;">No galleries yet. Create one above.</p>'; return; }
+    shoots.forEach(function (shoot) { list.appendChild(buildShootCard(shoot)); });
+  }
+
+  function buildShootCard(shoot) {
+    var card = document.createElement('div'); card.className = 'shoot-card'; card.dataset.id = shoot.id;
+
+    // Header
+    var header = document.createElement('div'); header.className = 'shoot-card-header';
+    var name = document.createElement('div'); name.className = 'shoot-card-name'; name.textContent = shoot.name;
+    var date = document.createElement('div'); date.className = 'shoot-card-date'; date.textContent = shoot.date || '—';
+    var count = document.createElement('div'); count.className = 'shoot-card-count'; count.textContent = (shoot.photoCount || 0) + ' photos';
+    var user = document.createElement('div'); user.className = 'shoot-card-user'; user.textContent = '@' + shoot.username;
+    var btns = document.createElement('div'); btns.className = 'shoot-card-btns';
+    var editBtn = document.createElement('button'); editBtn.className = 'btn-icon'; editBtn.textContent = 'Edit';
+    var delBtn = document.createElement('button'); delBtn.className = 'btn-icon danger'; delBtn.textContent = 'Delete';
+    var chevron = document.createElement('span'); chevron.className = 'shoot-card-chevron'; chevron.textContent = '▾';
+    btns.appendChild(editBtn); btns.appendChild(delBtn);
+    header.appendChild(name); header.appendChild(date); header.appendChild(count); header.appendChild(user); header.appendChild(btns); header.appendChild(chevron);
+
+    // Body
+    var body = document.createElement('div'); body.className = 'shoot-card-body';
+    body.innerHTML = buildShootBody(shoot);
+
+    card.appendChild(header); card.appendChild(body);
+
+    // Toggle expand
+    header.addEventListener('click', function (e) {
+      if (e.target === editBtn || e.target === delBtn || btns.contains(e.target)) return;
+      card.classList.toggle('open');
+      if (card.classList.contains('open')) loadShootPhotos(shoot.id, body);
+    });
+
+    // Edit
+    var editing = false;
+    editBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      editing = !editing;
+      if (editing) {
+        card.classList.add('open');
+        body.innerHTML = buildEditForm(shoot);
+        wireEditForm(shoot, body, card, function(updated) { Object.assign(shoot, updated); body.innerHTML = buildShootBody(shoot); wireShootBody(shoot, body); editing = false; name.textContent = shoot.name; date.textContent = shoot.date||'—'; user.textContent='@'+shoot.username; });
+      } else {
+        body.innerHTML = buildShootBody(shoot);
+        wireShootBody(shoot, body);
+      }
+    });
+
+    // Delete
+    delBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!confirm('Delete gallery "' + shoot.name + '" and all its photos? This cannot be undone.')) return;
+      apiFetch('DELETE', '/api/photoshoots/' + shoot.id).then(function(d){ if(d.ok){toast('Gallery deleted');loadShoots();} else toast(d.error||'Failed','error'); }).catch(function(){toast('Failed','error');});
+    });
+
+    wireShootBody(shoot, body);
+    return card;
+  }
+
+  function buildShootBody(shoot) {
+    var galleryUrl = window.location.origin + '/gallery/?u=' + encodeURIComponent(shoot.username);
+    return '<div class="gallery-link-row"><div class="gallery-link-url">' + galleryUrl + '</div><button class="btn-copy" data-url="' + galleryUrl + '">Copy Link</button><a href="' + galleryUrl + '" target="_blank" class="btn-icon" style="text-decoration:none;">Open ↗</a></div>' +
+      '<div class="section-title" style="margin-bottom:0.8rem;">Upload Photos</div>' +
+      '<div class="drop-zone shoot-drop" data-id="' + shoot.id + '" style="padding:1.2rem;margin-bottom:1rem;"><input type="file" class="shoot-file-input" accept="image/*" multiple /><p>&#128247; Drag &amp; drop or <span>click</span></p></div>' +
+      '<div class="upload-progress shoot-progress" style="display:none;margin-bottom:1rem;"><div class="progress-track"><div class="progress-fill shoot-fill"></div></div><div class="progress-lbl shoot-lbl"></div></div>' +
+      '<div class="section-title" style="margin-bottom:0.8rem;">Photos <span class="shoot-photo-count" style="color:var(--muted);font-size:0.8em;"></span></div>' +
+      '<div class="photo-grid shoot-photo-grid" style="columns:3;"></div>';
+  }
+
+  function buildEditForm(shoot) {
+    return '<div class="edit-form">' +
+      '<h4>Edit Gallery</h4>' +
+      '<div class="form-grid">' +
+      '<div class="form-field"><label>Name</label><input type="text" class="ef-name" value="' + esc(shoot.name) + '" /></div>' +
+      '<div class="form-field"><label>Date</label><input type="date" class="ef-date" value="' + esc(shoot.date||'') + '" /></div>' +
+      '<div class="form-field"><label>Username</label><input type="text" class="ef-user" value="' + esc(shoot.username) + '" /></div>' +
+      '<div class="form-field"><label>New Password <span style="font-size:0.7em;color:var(--muted)">(leave blank to keep)</span></label><input type="text" class="ef-pass" placeholder="New password…" /></div>' +
+      '</div>' +
+      '<div class="form-actions"><button class="btn-create ef-save">Save</button><button class="btn-cancel ef-cancel">Cancel</button></div>' +
+      '</div>';
+  }
+
+  function wireEditForm(shoot, body, card, onSave) {
+    body.querySelector('.ef-save').addEventListener('click', function () {
+      var updates = { name: body.querySelector('.ef-name').value.trim(), date: body.querySelector('.ef-date').value, username: body.querySelector('.ef-user').value.trim() };
+      var pw = body.querySelector('.ef-pass').value;
+      if (pw) updates.password = pw;
+      if (!updates.name || !updates.username) { toast('Name and username are required', 'error'); return; }
+      apiFetch('PUT', '/api/photoshoots/' + shoot.id, updates).then(function (d) {
+        if (d.ok) { toast('Gallery updated'); onSave(updates); } else toast(d.error || 'Save failed', 'error');
+      }).catch(function(){toast('Save failed','error');});
+    });
+    body.querySelector('.ef-cancel').addEventListener('click', function () {
+      body.innerHTML = buildShootBody(shoot);
+      wireShootBody(shoot, body);
+    });
+  }
+
+  function wireShootBody(shoot, body) {
+    // Copy link
+    body.querySelectorAll('.btn-copy').forEach(function (btn) {
+      btn.addEventListener('click', function () { copyText(btn.dataset.url); toast('Link copied!'); });
+    });
+    // Drop zone
+    var dz = body.querySelector('.shoot-drop');
+    var fi = body.querySelector('.shoot-file-input');
+    if (dz) {
+      dz.addEventListener('dragover', function(e){e.preventDefault();dz.classList.add('drag-over');});
+      dz.addEventListener('dragleave', function(){dz.classList.remove('drag-over');});
+      dz.addEventListener('drop', function(e){e.preventDefault();dz.classList.remove('drag-over');handleShootUpload(shoot.id, Array.from(e.dataTransfer.files), body);});
+      fi.addEventListener('change', function(){handleShootUpload(shoot.id, Array.from(fi.files), body);fi.value='';});
+    }
+  }
+
+  function loadShootPhotos(shootId, body) {
+    apiFetch('GET', '/api/photoshoots').then(function (shoots) {
+      var shoot = shoots.find(function(s){return s.id===shootId;});
+      if (!shoot) return;
+      var grid = body.querySelector('.shoot-photo-grid');
+      var countEl = body.querySelector('.shoot-photo-count');
+      if (!grid) return;
+      var photos = shoot.photos || [];
+      if (countEl) countEl.textContent = '(' + photos.length + ')';
+      grid.innerHTML = '';
+      if (!photos.length) { grid.innerHTML = '<p style="color:var(--muted);font-size:0.8rem;">No photos yet.</p>'; return; }
+      photos.forEach(function (filename) {
+        var card = document.createElement('div'); card.className = 'photo-card';
+        var img = document.createElement('img'); img.src = shootPhotoSrc(shootId, filename); img.loading = 'lazy'; img.alt = '';
+        var actions = document.createElement('div'); actions.className = 'photo-card-actions';
+        var row = document.createElement('div'); row.className = 'photo-card-row';
+        var nm = document.createElement('span'); nm.className = 'photo-name'; nm.textContent = filename; nm.title = filename;
+        var dl = document.createElement('button'); dl.className = 'btn-delete'; dl.textContent = 'Delete';
+        dl.addEventListener('click', function () { deleteShootPhoto(shootId, filename, card, body); });
+        row.appendChild(nm); row.appendChild(dl); actions.appendChild(row);
+        card.appendChild(img); card.appendChild(actions); grid.appendChild(card);
+      });
+    });
+  }
+
+  function deleteShootPhoto(shootId, filename, card, body) {
+    if (!confirm('Delete ' + filename + '?')) return;
+    apiFetch('DELETE', '/api/photoshoots/' + shootId + '/photos/' + encodeURIComponent(filename))
+      .then(function (d) {
+        if (d.ok) { card.remove(); toast('Deleted'); loadShoots(); loadShootPhotos(shootId, body); }
+        else toast(d.error || 'Failed', 'error');
+      }).catch(function(){toast('Failed','error');});
+  }
+
+  function handleShootUpload(shootId, files, body) {
+    var imgs = files.filter(function(f){return f.type.startsWith('image/');});
+    if (!imgs.length) { toast('No images selected','error'); return; }
+    var prog=body.querySelector('.shoot-progress'), fill=body.querySelector('.shoot-fill'), lbl=body.querySelector('.shoot-lbl');
+    if(prog){prog.style.display='block';} var done=0;
+    function next(i){
+      if(i>=imgs.length){if(fill)fill.style.width='100%';if(lbl)lbl.textContent='Done!';setTimeout(function(){if(prog)prog.style.display='none';if(fill)fill.style.width='0';},1500);loadShoots();loadShootPhotos(shootId,body);return;}
+      if(lbl)lbl.textContent='Uploading '+(i+1)+'/'+imgs.length+': '+imgs[i].name;
+      readB64(imgs[i]).then(function(data){apiFetch('POST','/api/photoshoots/'+shootId+'/upload',{filename:imgs[i].name,data:data}).then(function(d){done++;if(fill)fill.style.width=Math.round(done/imgs.length*100)+'%';if(d.filename)toast('Uploaded '+d.filename);else toast(d.error||'Failed','error');next(i+1);}).catch(function(){toast('Failed','error');next(i+1);});});
+    }
+    next(0);
+  }
+
+  // Create shoot
+  document.getElementById('create-shoot-btn').addEventListener('click', function () {
+    var name = document.getElementById('ns-name').value.trim();
+    var date = document.getElementById('ns-date').value;
+    var user = document.getElementById('ns-user').value.trim();
+    var pass = document.getElementById('ns-pass').value;
+    if (!name || !user || !pass) { toast('Name, username and password are required', 'error'); return; }
+    apiFetch('POST', '/api/photoshoots', { name, date, username: user, password: pass })
+      .then(function (d) {
+        if (d.id) {
+          toast('Gallery created for ' + name);
+          document.getElementById('ns-name').value = ''; document.getElementById('ns-date').value = '';
+          document.getElementById('ns-user').value = ''; document.getElementById('ns-pass').value = '';
+          loadShoots();
+        } else toast(d.error || 'Failed', 'error');
+      }).catch(function(){toast('Failed','error');});
+  });
+  document.getElementById('clear-shoot-btn').addEventListener('click', function () {
+    document.getElementById('ns-name').value=''; document.getElementById('ns-date').value='';
+    document.getElementById('ns-user').value=''; document.getElementById('ns-pass').value='';
+  });
+
+  function esc(str) { return String(str || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // ══════════════════════════════════════════════════
+  //  PAGES TAB
+  // ══════════════════════════════════════════════════
+  var pageContentData = {};
+
+  function escA(s) { return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function iStyle() { return 'background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:0.82rem;padding:0.45rem 0.6rem;border-radius:var(--r);outline:none;width:100%;'; }
+
+  function loadPageContent() {
+    apiFetch('GET', '/api/page-content').then(function (d) {
+      pageContentData = d || {};
+      populateAboutForm(pageContentData.about || {});
+      populateServicesForm(pageContentData.services || {});
+    }).catch(function () { toast('Failed to load page content', 'error'); });
+  }
+
+  function populateAboutForm(a) {
+    document.getElementById('about-heading').value    = a.storyHeading || '';
+    document.getElementById('about-bio').value        = a.bio || '';
+    document.getElementById('about-quote').value      = a.quote || '';
+    document.getElementById('about-quote-cite').value = a.quoteCite || '';
+    var wrap = document.getElementById('about-stats-wrap');
+    wrap.innerHTML = '';
+    var stats = a.stats || [{number:'50+',label:'Happy Clients'},{number:'200+',label:'Projects Completed'},{number:'8+',label:'Years Experience'}];
+    stats.forEach(function (s) {
+      var row = document.createElement('div');
+      row.className = 'stat-row';
+      row.innerHTML = '<input type="text" class="sn" placeholder="50+" value="' + escA(s.number) + '" /><input type="text" class="sl" placeholder="Happy Clients" value="' + escA(s.label) + '" />';
+      wrap.appendChild(row);
+    });
+  }
+
+  function populateServicesForm(s) {
+    document.getElementById('svc-intro-quote').value = s.introQuote || '';
+    document.getElementById('svc-intro-body').value  = s.introBody  || '';
+    document.getElementById('svc-custom-note').value = s.customNote || '';
+    renderPricingRows(s.pricing || []);
+  }
+
+  function renderPricingRows(pricing) {
+    var list = document.getElementById('pricing-list');
+    list.innerHTML = '';
+    pricing.forEach(function (r) { list.appendChild(buildPricingRow(r)); });
+  }
+
+  function buildPricingRow(r) {
+    var div = document.createElement('div');
+    div.className = 'pricing-row';
+    div.innerHTML =
+      '<input type="text" class="pr-session" placeholder="Portrait" value="' + escA(r.session||'') + '" style="' + iStyle() + '" />' +
+      '<input type="text" class="pr-price"   placeholder="$150"     value="' + escA(r.price||'')   + '" style="' + iStyle() + '" />' +
+      '<input type="text" class="pr-dur"     placeholder="1 hour"   value="' + escA(r.duration||'') + '" style="' + iStyle() + '" />' +
+      '<input type="text" class="pr-note"    placeholder="Optional note" value="' + escA(r.note||'') + '" style="' + iStyle() + '" />' +
+      '<button type="button" class="btn-icon danger" onclick="this.closest(\'.pricing-row\').remove()" title="Remove">×</button>';
+    return div;
+  }
+
+  document.getElementById('add-pricing-btn').addEventListener('click', function () {
+    document.getElementById('pricing-list').appendChild(buildPricingRow({}));
+  });
+
+  document.getElementById('save-about-btn').addEventListener('click', function () {
+    var stats = [];
+    document.getElementById('about-stats-wrap').querySelectorAll('.stat-row').forEach(function (row) {
+      stats.push({ number: row.querySelector('.sn').value.trim(), label: row.querySelector('.sl').value.trim() });
+    });
+    pageContentData.about = {
+      storyHeading: document.getElementById('about-heading').value,
+      bio:          document.getElementById('about-bio').value,
+      quote:        document.getElementById('about-quote').value,
+      quoteCite:    document.getElementById('about-quote-cite').value,
+      stats: stats
+    };
+    apiFetch('PUT', '/api/page-content', pageContentData)
+      .then(function (d) { if (d.ok) toast('About page saved'); else toast(d.error || 'Failed', 'error'); })
+      .catch(function () { toast('Save failed', 'error'); });
+  });
+
+  document.getElementById('save-svc-btn').addEventListener('click', function () {
+    var pricing = [];
+    document.getElementById('pricing-list').querySelectorAll('.pricing-row').forEach(function (row) {
+      pricing.push({
+        session:  row.querySelector('.pr-session').value.trim(),
+        price:    row.querySelector('.pr-price').value.trim(),
+        duration: row.querySelector('.pr-dur').value.trim(),
+        note:     row.querySelector('.pr-note').value.trim()
+      });
+    });
+    pageContentData.services = {
+      introQuote: document.getElementById('svc-intro-quote').value,
+      introBody:  document.getElementById('svc-intro-body').value,
+      pricing:    pricing,
+      customNote: document.getElementById('svc-custom-note').value
+    };
+    apiFetch('PUT', '/api/page-content', pageContentData)
+      .then(function (d) { if (d.ok) toast('Services page saved'); else toast(d.error || 'Failed', 'error'); })
+      .catch(function () { toast('Save failed', 'error'); });
+  });
+
+  // ══════════════════════════════════════════════════
+  //  SOCIAL LINKS TAB
+  // ══════════════════════════════════════════════════
+
+  function loadSocialLinks() {
+    apiFetch('GET', '/api/social-links').then(function (links) {
+      renderSocialRows(Array.isArray(links) ? links : []);
+    }).catch(function () { toast('Failed to load social links', 'error'); });
+  }
+
+  function renderSocialRows(links) {
+    var list = document.getElementById('social-links-list');
+    list.innerHTML = '';
+    links.forEach(function (link) { list.appendChild(buildSocialRow(link)); });
+  }
+
+  function buildSocialRow(link) {
+    var div = document.createElement('div');
+    div.className = 'social-row';
+    div.innerHTML =
+      '<input type="text"  class="sl-label" placeholder="Instagram" value="' + escA(link.label||'') + '" />' +
+      '<input type="url"   class="sl-url"   placeholder="https://..." value="' + escA(link.url||'')   + '" />' +
+      '<button type="button" class="btn-icon danger" onclick="this.closest(\'.social-row\').remove()" title="Remove">×</button>';
+    return div;
+  }
+
+  document.getElementById('add-social-btn').addEventListener('click', function () {
+    document.getElementById('social-links-list').appendChild(buildSocialRow({}));
+  });
+
+  document.getElementById('save-social-btn').addEventListener('click', function () {
+    var links = [];
+    document.getElementById('social-links-list').querySelectorAll('.social-row').forEach(function (row) {
+      var label = row.querySelector('.sl-label').value.trim();
+      var url   = row.querySelector('.sl-url').value.trim();
+      if (label) links.push({ label: label, url: url });
+    });
+    apiFetch('PUT', '/api/social-links', links)
+      .then(function (d) { if (d.ok) toast('Social links saved'); else toast(d.error || 'Failed', 'error'); })
+      .catch(function () { toast('Save failed', 'error'); });
+  });
+
+  // ══════════════════════════════════════════════════
+  //  SITE IMAGES TAB
+  // ══════════════════════════════════════════════════
+  var SLOTS = [
+    {key:'homeHero',label:'Home — Hero'},{key:'homeCta',label:'Home — CTA'},
+    {key:'aboutHero',label:'About — Hero'},{key:'aboutStory',label:'About — Story Photo'},
+    {key:'pricesHero',label:'Services — Hero'},{key:'contactHero',label:'Contact — Hero'},
+    {key:'portfolioHero',label:'Portfolio — Hero'}
+  ];
+
+  function loadSiteImages() {
+    apiFetch('GET', '/api/settings').then(function (s) {
+      currentSettings = s; var imgs = s.siteImages || {};
+      var grid = document.getElementById('site-img-grid'); grid.innerHTML = '';
+      SLOTS.forEach(function (slot) {
+        var val = imgs[slot.key];
+        var card = document.createElement('div'); card.className = 'site-img-card';
+        if (val) { var img=document.createElement('img'); img.className='site-img-preview'; img.src='../images/site/'+encodeURIComponent(val); img.alt=''; card.appendChild(img); }
+        else { var ph=document.createElement('div'); ph.className='site-img-placeholder'; ph.textContent='🖼'; card.appendChild(ph); }
+        var info=document.createElement('div'); info.className='site-img-info';
+        var lbl=document.createElement('div'); lbl.className='site-img-label'; lbl.textContent=slot.label;
+        var curr=document.createElement('div'); curr.className='site-img-current'; curr.textContent=val||'Default';
+        var wrap=document.createElement('label'); wrap.className='btn-upload-slot';
+        var inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+        inp.addEventListener('change',function(){if(inp.files[0])uploadSiteAsset(slot.key,inp.files[0],curr,card);inp.value='';});
+        wrap.appendChild(inp); wrap.appendChild(document.createTextNode('Upload'));
+        info.appendChild(lbl); info.appendChild(curr); info.appendChild(wrap); card.appendChild(info); grid.appendChild(card);
+      });
+    });
+  }
+
+  function uploadSiteAsset(slot, file, currEl, card) {
+    readB64(file).then(function (data) {
+      apiFetch('POST', '/api/upload-site-asset', { slot, filename: file.name, data })
+        .then(function (d) {
+          if (d.filename) {
+            toast('Uploaded'); currEl.textContent = d.filename;
+            var old = card.querySelector('.site-img-preview, .site-img-placeholder');
+            var img = document.createElement('img'); img.className='site-img-preview'; img.src='../images/site/'+encodeURIComponent(d.filename); img.alt='';
+            if (old) card.replaceChild(img, old); else card.insertBefore(img, card.firstChild);
+          } else toast(d.error||'Upload failed','error');
+        }).catch(function(){toast('Upload failed','error');});
+    });
+  }
+
+  // ══════════════════════════════════════════════════
+  //  LOGO TAB
+  // ══════════════════════════════════════════════════
+  function loadLogoSettings() {
+    apiFetch('GET', '/api/settings').then(function (s) {
+      currentSettings = s; var logo = s.logo || {};
+      document.querySelectorAll('input[name="logo-type"]').forEach(function (r) { r.checked = r.value === (logo.type||'text'); });
+      document.getElementById('logo-text-input').value = logo.text || 'Tay Photo Studio';
+      document.getElementById('logo-img-current').textContent = logo.image || 'No image set';
+      updateLogoPreview(logo);
+    });
+  }
+  function updateLogoPreview(logo) {
+    var box = document.getElementById('logo-preview'); box.innerHTML = '';
+    var type = logo.type || 'text';
+    if ((type==='image'||type==='both') && logo.image) { var img=document.createElement('img'); img.className='logo-preview-img'; img.src='../images/site/'+encodeURIComponent(logo.image); img.alt=''; box.appendChild(img); }
+    if (type==='text'||type==='both'||!logo.image) { var sp=document.createElement('span'); sp.className='logo-preview-text'; sp.textContent=logo.text||'Tay Photo Studio'; box.appendChild(sp); }
+  }
+  document.querySelectorAll('input[name="logo-type"]').forEach(function (r) { r.addEventListener('change', function(){var l=(currentSettings&&currentSettings.logo)||{};l.type=r.value;l.text=document.getElementById('logo-text-input').value;updateLogoPreview(l);}); });
+  document.getElementById('logo-text-input').addEventListener('input', function(){var l=(currentSettings&&currentSettings.logo)||{};l.text=this.value;updateLogoPreview(l);});
+  document.getElementById('logo-file-input').addEventListener('change', function(){
+    if(!this.files[0])return; var file=this.files[0];
+    readB64(file).then(function(data){apiFetch('POST','/api/upload-site-asset',{slot:'logo',filename:file.name,data}).then(function(d){if(d.filename){document.getElementById('logo-img-current').textContent=d.filename;if(!currentSettings)currentSettings={};if(!currentSettings.logo)currentSettings.logo={};currentSettings.logo.image=d.filename;updateLogoPreview(currentSettings.logo);toast('Logo uploaded');}else toast(d.error||'Failed','error');}).catch(function(){toast('Upload failed','error');});});
+    this.value='';
+  });
+  document.getElementById('save-logo-btn').addEventListener('click', function(){
+    if(!currentSettings)return;
+    currentSettings.logo=currentSettings.logo||{};
+    currentSettings.logo.type=document.querySelector('input[name="logo-type"]:checked').value;
+    currentSettings.logo.text=document.getElementById('logo-text-input').value;
+    apiFetch('PUT','/api/settings',currentSettings).then(function(d){if(d.ok)toast('Logo settings saved');else toast('Save failed','error');}).catch(function(){toast('Save failed','error');});
+  });
+</script>
+
+</body>
+</html>

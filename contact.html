@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Tay Photo Studio</title>
+  <meta name="description" content="Get in touch with Tay Photo Studio in Toronto. Book a portrait, family, maternity, or wedding photography session." />
+  <link rel="icon" href="images/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="stylesheets/redesign.css" />
+  <script src="scripts/site.js" defer></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════════ -->
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Tay Photo Studio</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="prices.html">Services</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       MOBILE OVERLAY MENU
+  ══════════════════════════════════════════════ -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="prices.html">Services</a>
+    <a href="contact.html" class="active">Contact</a>
+    <nav class="mobile-menu__social" data-social-links aria-label="Social links">
+      <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       PAGE HERO
+  ══════════════════════════════════════════════ -->
+  <header class="page-hero page-hero--60vh page-hero--left" aria-label="Contact page hero">
+    <div class="page-hero__bg" data-slot="contactHero" style="background-image: url('images/2000x1250contact.jpg');"></div>
+    <div class="page-hero__overlay" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-hero__content">
+        <span class="section-label">Contact</span>
+        <h1 class="page-title">
+          Let's <em>Talk</em>
+        </h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       CONTACT SPLIT
+  ══════════════════════════════════════════════ -->
+  <section class="contact-split section" aria-label="Contact information and form">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- LEFT: Info -->
+        <div class="contact-info fade-in">
+          <p class="contact-info__name">TAYPHOTOSTUDIO</p>
+          <p class="contact-info__location">Toronto, Canada</p>
+
+          <a href="mailto:photo@daliadesign.ca" class="contact-info__email">photo@daliadesign.ca</a>
+
+          <nav class="contact-info__social" data-social-links aria-label="Social media profiles">
+            <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.etsy.com/shop/OwlTreasureGifts" target="_blank" rel="noopener">Etsy Store</a>
+          </nav>
+
+          <p class="contact-info__tagline">I&rsquo;d love to hear about your vision.</p>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="contact-form-wrap fade-in fade-in-delay-1">
+          <h2>Send a Message</h2>
+
+          <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
+
+            <!-- Honeypot — hidden from humans, bots fill it -->
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="honeypot">Leave this blank</label>
+              <input type="text" id="honeypot" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-name">Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                placeholder="Your full name"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Email</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-phone">Phone <span style="font-weight: 300; letter-spacing: 0; text-transform: none; font-size: 0.75rem; color: var(--muted-2);">(optional)</span></label>
+              <input
+                type="tel"
+                id="contact-phone"
+                name="phone"
+                placeholder="+1 (416) 000-0000"
+                autocomplete="tel"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-session">Type of Session</label>
+              <select id="contact-session" name="session_type" required>
+                <option value="" disabled selected>Select a session type</option>
+                <option value="portrait">Portrait</option>
+                <option value="family">Family</option>
+                <option value="maternity">Maternity / Newborn</option>
+                <option value="wedding">Wedding / Engagement</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="5"
+                placeholder="Tell me about your vision, preferred dates, location ideas, or anything else you'd like me to know..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- Human verification -->
+            <div class="captcha-section" id="captchaSection">
+              <div class="captcha-label">Human Verification</div>
+              <div class="captcha-row">
+                <span class="captcha-question" id="captchaQuestion">Loading…</span>
+                <span class="captcha-eq">=</span>
+                <input
+                  type="number"
+                  id="captchaAnswer"
+                  name="captcha_answer"
+                  class="captcha-input"
+                  placeholder="?"
+                  required
+                  min="1"
+                  max="99"
+                  autocomplete="off"
+                />
+              </div>
+              <button type="button" class="captcha-refresh" id="captchaRefresh" aria-label="New question" title="New question">&#8635;</button>
+            </div>
+
+            <!-- Status message -->
+            <div id="formStatus" class="form-status" role="alert" aria-live="polite"></div>
+
+            <div>
+              <button type="submit" id="submitBtn" class="btn btn-gold" style="width: 100%; justify-content: center;">Send Message</button>
+            </div>
+
+          </form>
+        </div><!-- /.contact-form-wrap -->
+
+      </div><!-- /.contact-grid -->
+    </div><!-- /.container -->
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="index.html" class="footer__logo">Tay Photo Studio</a>
+        <nav class="footer__social" data-social-links aria-label="Social media links">
+          <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.etsy.com/shop/OwlTreasureGifts" target="_blank" rel="noopener">Etsy</a>
+        </nav>
+        <p class="footer__copy">&copy; <span id="year"></span> Tay Photo Studio. Toronto, Canada.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════════════ -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var nav = document.getElementById('mainNav');
+    function onScroll() {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var hamburger  = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+
+    function openMenu() {
+      hamburger.classList.add('open');
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', function () {
+      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    var fadeEls = document.querySelectorAll('.fade-in');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      fadeEls.forEach(function (el) { io.observe(el); });
+    } else {
+      fadeEls.forEach(function (el) { el.classList.add('visible'); });
+    }
+
+    /* ── CAPTCHA ─────────────────────────────────────────── */
+    var captchaExpected = 0;
+    var captchaQuestionText = '';
+
+    function loadCaptcha() {
+      var a = Math.floor(Math.random() * 11) + 2;
+      var b = Math.floor(Math.random() * 11) + 2;
+      captchaExpected = a + b;
+      captchaQuestionText = a + ' + ' + b;
+      document.getElementById('captchaQuestion').textContent = a + ' + ' + b;
+      document.getElementById('captchaAnswer').value = '';
+    }
+
+    loadCaptcha();
+    document.getElementById('captchaRefresh').addEventListener('click', loadCaptcha);
+
+    /* ── Contact form submit ─────────────────────────────── */
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var btn    = document.getElementById('submitBtn');
+      var status = document.getElementById('formStatus');
+
+      status.className = 'form-status';
+      status.textContent = '';
+
+      var answerInput = document.getElementById('captchaAnswer').value.trim();
+
+      var payload = {
+        name:             document.getElementById('contact-name').value.trim(),
+        email:            document.getElementById('contact-email').value.trim(),
+        phone:            document.getElementById('contact-phone').value.trim(),
+        session_type:     document.getElementById('contact-session').value,
+        message:          document.getElementById('contact-message').value.trim(),
+        captcha_question: captchaQuestionText,
+        captcha_answer:   answerInput,
+        website:          document.getElementById('honeypot').value
+      };
+
+      if (!payload.name || !payload.email || !payload.message) {
+        status.className = 'form-status form-status--error';
+        status.textContent = 'Please fill in your name, email, and message.';
+        return;
+      }
+      if (!answerInput) {
+        status.className = 'form-status form-status--error';
+        status.textContent = 'Please answer the human verification question.';
+        return;
+      }
+      if (parseInt(answerInput, 10) !== captchaExpected) {
+        status.className = 'form-status form-status--error';
+        status.textContent = 'Incorrect answer — please try again.';
+        loadCaptcha();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      fetch('contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+      })
+      .then(function (res) {
+        if (res.ok && res.data.success) {
+          status.className = 'form-status form-status--success';
+          status.textContent = 'Message sent! I\'ll be in touch soon.';
+          document.getElementById('contactForm').reset();
+          loadCaptcha();
+        } else {
+          status.className = 'form-status form-status--error';
+          status.textContent = res.data.error || 'Something went wrong. Please try again.';
+          loadCaptcha();
+        }
+      })
+      .catch(function () {
+        status.className = 'form-status form-status--error';
+        status.textContent = 'Network error. Please try again or email us directly.';
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      });
+    });
+  </script>
+
+</body>
+</html>

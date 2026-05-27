@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Tay Photo Studio</title>
+  <meta name="description" content="Learn about Tay — Toronto-based photographer specialising in family, maternity, newborn, portraits, engagements, and weddings." />
+  <link rel="icon" href="images/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="stylesheets/redesign.css" />
+  <script src="scripts/site.js" defer></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════════ -->
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Tay Photo Studio</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="prices.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       MOBILE OVERLAY MENU
+  ══════════════════════════════════════════════ -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html" class="active">About</a>
+    <a href="prices.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <nav class="mobile-menu__social" data-social-links aria-label="Social links">
+      <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       PAGE HERO
+  ══════════════════════════════════════════════ -->
+  <header class="page-hero page-hero--70vh page-hero--center" aria-label="About page hero">
+    <div class="page-hero__bg" data-slot="aboutHero" style="background-image: url('images/2000x1250about.jpg');"></div>
+    <div class="page-hero__overlay" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-hero__content" style="text-align: center;">
+        <span class="section-label">About</span>
+        <h1 class="page-title">
+          The Story<br />
+          Behind the <em>Lens</em>
+        </h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       STORY SECTION
+  ══════════════════════════════════════════════ -->
+  <section class="story-section section" aria-label="My story">
+    <div class="container">
+      <div class="story-grid">
+
+        <div class="story-text">
+          <span class="section-label fade-in">My Story</span>
+          <h2 class="fade-in fade-in-delay-1" data-content="about.storyHeading">I live for the light.</h2>
+          <div class="fade-in fade-in-delay-2" data-content="about.bio">
+            <p>I build websites for a living. But photography is what I <em>live</em> for &mdash; that split-second when the sun breaks low and golden, when a toddler throws her head back laughing and her curls catch the wind, when two people look at each other and every wall they&rsquo;ve ever built simply falls away. That is what I chase. That is what I keep.</p>
+            <p>It began the night my daughter was born. I held her for the first time &mdash; this impossibly small, impossibly perfect person &mdash; and I was struck by a quiet, desperate fear. Not of the responsibility. Of forgetting. The weight of her in my arms. The exact curve of her fingers wrapped around mine. The way the light fell soft and gold across her face. I needed to hold on to all of it. I picked up a camera. I have never put it down.</p>
+            <p>In the eight years since, I have been invited into the most intimate chapters of people&rsquo;s lives. Mothers glowing in their final weeks, already carrying a love they have never felt before. Fathers in the delivery room, silently undone. Newborns asleep on a chest that will protect them forever. Couples at dusk in an open field, so absorbed in each other they forget I&rsquo;m there &mdash; and that is precisely when I get the photograph.</p>
+            <p>I work in every season Toronto has to offer. The honey-gold light of an October afternoon. The stark, silver quiet of January. The tentative greens of early spring. I shoot outdoors, and I shoot at home &mdash; in the kitchen with the morning coffee still on the counter, in the backyard while the kids chase the dog. Those unguarded, ordinary moments are the ones you will pull out in thirty years and say: <em>yes &mdash; that was exactly what it felt like.</em></p>
+            <p>Photographs are not decorations. They are documents of love. And I am honoured, every single time, to be the one holding the camera.</p>
+          </div>
+        </div>
+
+        <div class="story-image fade-in fade-in-delay-2">
+          <img src="images/portfolio/742x960_portrait.jpg" alt="Tay — portrait photographer Toronto" data-slot="aboutStory" />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       PHILOSOPHY QUOTE
+  ══════════════════════════════════════════════ -->
+  <section class="philosophy" aria-label="Photography philosophy">
+    <div class="container">
+      <blockquote class="fade-in">
+        <p data-content="about.quote">&ldquo;Every photograph is a record of what was once there and will never be there again.&rdquo;</p>
+        <cite data-content="about.quoteCite">— The Philosophy Behind the Studio</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       STATS
+  ══════════════════════════════════════════════ -->
+  <section class="stats-section" aria-label="Studio statistics">
+    <div class="container">
+      <div class="stats-grid" data-content="about.stats">
+
+        <div class="stat-block fade-in">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+
+        <div class="stat-block fade-in fade-in-delay-1">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+
+        <div class="stat-block fade-in fade-in-delay-2">
+          <div class="stat-number">8+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SOCIAL SECTION
+  ══════════════════════════════════════════════ -->
+  <section class="social-section" aria-label="Find me online">
+    <div class="container">
+      <span class="section-label fade-in">Find Me Online</span>
+      <nav class="social-links-list fade-in fade-in-delay-1" data-social-links aria-label="Social media profiles">
+        <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.etsy.com/shop/OwlTreasureGifts" target="_blank" rel="noopener">Etsy Store</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       CTA
+  ══════════════════════════════════════════════ -->
+  <section class="cta-section" aria-label="Book a session">
+    <div class="cta-section__bg" style="background-image: url('images/2000x1250offers.jpg');" aria-hidden="true"></div>
+    <div class="cta-section__overlay" aria-hidden="true"></div>
+    <div class="cta-section__content">
+      <h2 class="cta-section__title fade-in">Ready to <em>Begin</em>?</h2>
+      <div class="fade-in fade-in-delay-2" style="margin-top: 2.2rem;">
+        <a href="contact.html" class="btn btn-gold">Book a Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="index.html" class="footer__logo">Tay Photo Studio</a>
+        <nav class="footer__social" data-social-links aria-label="Social media links">
+          <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.etsy.com/shop/OwlTreasureGifts" target="_blank" rel="noopener">Etsy</a>
+        </nav>
+        <p class="footer__copy">&copy; <span id="year"></span> Tay Photo Studio. Toronto, Canada.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════════════ -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Nav scroll
+    var nav = document.getElementById('mainNav');
+    function onScroll() {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    var hamburger  = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+
+    function openMenu() {
+      hamburger.classList.add('open');
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', function () {
+      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Fade-in
+    var fadeEls = document.querySelectorAll('.fade-in');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      fadeEls.forEach(function (el) { io.observe(el); });
+    } else {
+      fadeEls.forEach(function (el) { el.classList.add('visible'); });
+    }
+  </script>
+
+</body>
+</html>

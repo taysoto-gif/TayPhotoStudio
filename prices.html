@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Tay Photo Studio</title>
+  <meta name="description" content="Portrait, family, maternity, newborn, and wedding photography sessions in Toronto. Every session includes a private online gallery and high-resolution digital images." />
+  <link rel="icon" href="images/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="stylesheets/redesign.css" />
+  <script src="scripts/site.js" defer></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════════ -->
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Tay Photo Studio</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="prices.html" class="active">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       MOBILE OVERLAY MENU
+  ══════════════════════════════════════════════ -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="prices.html" class="active">Services</a>
+    <a href="contact.html">Contact</a>
+    <nav class="mobile-menu__social" data-social-links aria-label="Social links">
+      <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       PAGE HERO
+  ══════════════════════════════════════════════ -->
+  <header class="page-hero page-hero--60vh page-hero--left" aria-label="Services page hero">
+    <div class="page-hero__bg" data-slot="pricesHero" style="background-image: url('images/2000x1250offers.jpg');"></div>
+    <div class="page-hero__overlay" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-hero__content">
+        <span class="section-label">Services</span>
+        <h1 class="page-title">
+          What I <em>Offer</em>
+        </h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       INTRO BLOCK
+  ══════════════════════════════════════════════ -->
+  <section class="intro-block section" aria-label="Session introduction">
+    <div class="container">
+      <div class="intro-grid">
+
+        <div class="fade-in">
+          <p class="intro-quote" data-content="services.introQuote">Portrait sessions, individual or group, are held on location, at home, or any special place you like.</p>
+        </div>
+
+        <div class="fade-in fade-in-delay-2" data-content="services.introBody">
+          <p class="intro-para">I love shooting outdoors, and I do it any time of year &mdash; rain or shine. Toronto offers something beautiful in every season: the burnished gold of autumn leaves, the stark and elegant quiet of a winter afternoon, the lush softness of spring, the long blue evenings of summer. Whatever the weather, we make something wonderful together.</p>
+          <p class="intro-para" style="margin-top: 1.2rem;">Every session is tailored to you. I want you to feel at ease, natural, and genuinely yourself in front of the camera &mdash; because that is when the real magic happens.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       WHAT'S INCLUDED
+  ══════════════════════════════════════════════ -->
+  <section class="included-section" aria-label="What every session includes">
+    <div class="container">
+      <span class="section-label fade-in">Every Session Includes</span>
+      <div class="included-grid fade-in fade-in-delay-1">
+
+        <div class="included-item">
+          <h3>Private Online Gallery</h3>
+          <p>Your images are delivered through a private, password-protected online gallery. Every photograph is personally edited to bring out the best light, colour, and emotion.</p>
+        </div>
+
+        <div class="included-item">
+          <h3>Digital Copies</h3>
+          <p>You receive digital copies of all images in full high resolution &mdash; print-ready files that are yours to keep, share, and treasure for the rest of your life.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SERVICE DETAIL CARDS
+  ══════════════════════════════════════════════ -->
+  <section class="service-detail-cards" aria-label="Service details">
+
+    <!-- Card 1: Portraits -->
+    <article class="service-detail-card fade-in" aria-label="Portrait sessions">
+      <div class="service-detail-card__image">
+        <img src="images/portfolio/960x748_pier.jpg" alt="Outdoor portrait session at the pier" loading="lazy" />
+      </div>
+      <div class="service-detail-card__content">
+        <div class="service-detail-card__num" aria-hidden="true">01</div>
+        <span class="section-label">Individual &amp; Group</span>
+        <h2 class="service-detail-card__title">Portraits</h2>
+        <p class="service-detail-card__desc">Whether it is a solo portrait to mark a milestone, a group session for friends, or a professional headshot that actually looks like you &mdash; portrait sessions are one of my greatest joys. We work together to find the light, the mood, and the moment that is unmistakably you.</p>
+        <ul class="service-detail-card__list">
+          <li>Individual &amp; group portraits</li>
+          <li>On location, at home, or your chosen venue</li>
+          <li>Outdoor sessions year-round</li>
+          <li>Private gallery + all images in high resolution</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Card 2: Family & Maternity -->
+    <article class="service-detail-card fade-in" aria-label="Family and maternity sessions">
+      <div class="service-detail-card__image">
+        <img src="images/portfolio/742x960_nature.jpg" alt="Family portrait in nature" loading="lazy" />
+      </div>
+      <div class="service-detail-card__content">
+        <div class="service-detail-card__num" aria-hidden="true">02</div>
+        <span class="section-label">Families &amp; New Life</span>
+        <h2 class="service-detail-card__title">Family &amp; Maternity</h2>
+        <p class="service-detail-card__desc">The years go by impossibly fast. A maternity session captures the serene anticipation before birth. A newborn session holds that fleeting first-week perfection. A family portrait freeze-frames a season of life you will want to return to again and again.</p>
+        <ul class="service-detail-card__list">
+          <li>Maternity sessions</li>
+          <li>Newborn photography</li>
+          <li>Family portraits (all ages welcome)</li>
+          <li>Custom bundled packages available</li>
+          <li>Private gallery + all images in high resolution</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Card 3: Wedding & Couples -->
+    <article class="service-detail-card fade-in" aria-label="Wedding and couples sessions">
+      <div class="service-detail-card__image">
+        <img src="images/portfolio/960x818_heart.jpg" alt="Romantic couples photography" loading="lazy" />
+      </div>
+      <div class="service-detail-card__content">
+        <div class="service-detail-card__num" aria-hidden="true">03</div>
+        <span class="section-label">Love &amp; Commitment</span>
+        <h2 class="service-detail-card__title">Wedding &amp; Couples</h2>
+        <p class="service-detail-card__desc">Your engagement session is a chance to connect with the camera in a relaxed, playful setting before the big day. Your wedding day is exactly that &mdash; a day. I am there from the quiet morning preparations to the last song on the dance floor, making sure nothing is missed.</p>
+        <ul class="service-detail-card__list">
+          <li>Engagement sessions</li>
+          <li>Full wedding day coverage</li>
+          <li>Intimate elopements</li>
+          <li>Couples portraits (anniversary, vow renewal)</li>
+          <li>Private gallery + all images in high resolution</li>
+        </ul>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       PRICING
+  ══════════════════════════════════════════════ -->
+  <section class="pricing-section section" data-pricing-section style="display:none;" aria-label="Session pricing">
+    <div class="container">
+      <span class="section-label fade-in">Investment</span>
+      <div class="pricing-grid fade-in fade-in-delay-1" data-content="services.pricing"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       CUSTOM PACKAGES
+  ══════════════════════════════════════════════ -->
+  <section class="custom-packages" aria-label="Custom packages">
+    <div class="container">
+      <span class="section-label fade-in">Flexible Options</span>
+      <p class="fade-in fade-in-delay-1" data-content="services.customNote">Clients often bundle sessions to create custom packages &mdash; popular combinations include Maternity&nbsp;&amp;&nbsp;Newborn and Baby's First Year. <a href="contact.html">Contact me</a> to talk through what would work best for you and your family.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       CTA
+  ══════════════════════════════════════════════ -->
+  <section class="cta-section" aria-label="Book a session">
+    <div class="cta-section__bg" style="background-image: url('images/2000x1250contact.jpg');" aria-hidden="true"></div>
+    <div class="cta-section__overlay" aria-hidden="true"></div>
+    <div class="cta-section__content">
+      <h2 class="cta-section__title fade-in">Let's Create Something <em>Beautiful</em> Together</h2>
+      <div class="fade-in fade-in-delay-2" style="margin-top: 2.2rem;">
+        <a href="contact.html" class="btn btn-gold">Book a Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="index.html" class="footer__logo">Tay Photo Studio</a>
+        <nav class="footer__social" data-social-links aria-label="Social media links">
+          <a href="https://www.instagram.com/tayphotostudio/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/tay.photostudio" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.etsy.com/shop/OwlTreasureGifts" target="_blank" rel="noopener">Etsy</a>
+        </nav>
+        <p class="footer__copy">&copy; <span id="year"></span> Tay Photo Studio. Toronto, Canada.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════════════ -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var nav = document.getElementById('mainNav');
+    function onScroll() {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var hamburger  = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+
+    function openMenu() {
+      hamburger.classList.add('open');
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', function () {
+      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    var fadeEls = document.querySelectorAll('.fade-in');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      fadeEls.forEach(function (el) { io.observe(el); });
+    } else {
+      fadeEls.forEach(function (el) { el.classList.add('visible'); });
+    }
+  </script>
+
+</body>
+</html>
